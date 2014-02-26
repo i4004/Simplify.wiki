@@ -55,5 +55,5 @@ var logger = new Logger("MyLoggerSettings");
 	<MyLoggerSettings>
 		<add key="FileName" value="MyLog.log"/>
 	</MyLoggerSettings>
-</con
+</configuration>
 
