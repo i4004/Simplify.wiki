@@ -6,3 +6,4 @@ Welcome to the Simplify wiki!
 * [Simplify.Core](https://github.com/i4004/Simplify/wiki/Simplify.Core)
 * [Simplify.Log](https://github.com/i4004/Simplify/wiki/Simplify.Log)
 * [Simplify.Mail](https://github.com/i4004/Simplify/wiki/Simplify.Mail)
+* [Simplify.Templates](https://github.com/i4004/Simplify/wiki/Simplify.Templates)
