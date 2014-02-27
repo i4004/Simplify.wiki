@@ -1,9 +1,7 @@
-Assembly content:
-
-* `IMailSender` interface and `MailSender` class for simple e-mail sending.
+Provides `IMailSender` interface and `MailSender` class for simple e-mail sending.
 
 ### General usage
-`MailSender.Default` ambient context provides default `IMailSender` mail sender, can be overwritten.
+`MailSender.Default` ambient context provides default mail sender.
 
 Default initialization from `App.config` or `Web.config` file:
 
@@ -25,7 +23,8 @@ Default initialization from `App.config` or `Web.config` file:
 ```
 
 ### Custom usage
-Creates the mail sender with settings from MyMailSenderSettingssection in config file:
+`MailSender` can be instantiated with specified settings section in config file:
+
 ```csharp
 var mailSender = new MailSender("MyMailSenderSettings");
 ```
