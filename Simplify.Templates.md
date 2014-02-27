@@ -39,7 +39,7 @@ var str = tpl.Get();
 </body>
 ```
 
-### Another ways of a template loading
+### Another ways of template load
 * Loading a template from an assembly embedded resources by:
 `var tpl = Template.FromManifest("FilePath.Filename.tpl");`
 * Loading a template from a string:
@@ -63,7 +63,7 @@ FooTemplate.tpl.ru.xml
 
 Localization file example:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>`
 <items>
 	<item name="LocalizableVariable" value="Test" />
