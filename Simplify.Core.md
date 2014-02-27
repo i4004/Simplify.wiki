@@ -1,12 +1,10 @@
-Assembly content:
-
-* `IAssemblyInfo` interface and `AssemblyInfo` class to get assembly info.
+Simplify.core provides `IAssemblyInfo` interface and `AssemblyInfo` class to get assembly information.
 
 ### General usage
-`AssemblyInfo.Entry` ambient context provides `IAssemblyInfo` interface with information about Entry assembly, can be overwritten.
+`AssemblyInfo.Entry` ambient context provides `IAssemblyInfo` interface with information about Entry assembly.
 
 ### Custom usage
-Gets the specified assembly information:
+`AssemblyInfo` can be instantiated to get specified assembly information:
 ```csharp
  var assemblyInfo = new AssemblyInfo(Assembly.GetAssembly(typeof(SomeClass)));
 ```
