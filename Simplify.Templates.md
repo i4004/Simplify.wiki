@@ -1,7 +1,7 @@
-Provides `ITemplate` interface and `Template` class for working with text templates.
+Provides `ITemplate` interface and `Template` class for working with a text templates.
 
 ### Basic example
-Loading a template from a file located in a calling assembly location directory:
+Loading a template from a file located in a calling assembly directory:
 ```csharp
 var tpl = Template.Load("TestTemplate.tpl");
 ```
@@ -39,7 +39,7 @@ var str = tpl.Get();
 </body>
 ```
 
-### Additional usage
+### Another ways of a template loading
 * Loading a template from an assembly embedded resources by:
 `var tpl = Template.FromManifest("FilePath.Filename.tpl");`
 * Loading a template from a string:
@@ -51,4 +51,32 @@ var str = tpl.Get();
 
 
 ## Template localization
-Localization resources shoube
+If you want template to be localizable then you should create xml files in the same directory as a template file.
+Files should be named like `FooTemplate.tpl.en.xml`, if template file name is `FooTemplate.tpl`
+You can keep several files for each language, which you want to be localized, for example:
+```
+FooTemplate.tpl
+FooTemplate.tpl.en.xml
+FooTemplate.tpl.de.xml
+FooTemplate.tpl.ru.xml
+```
+
+Localization file example:
+
+```
+<?xml version="1.0" encoding="utf-8"?>`
+<items>
+	<item name="LocalizableVariable" value="Test" />
+	<item name="LocalizableVariable2">
+		<a href="#">localizable data</a>
+	</item>
+`</items>
+```
+
+Language codes should be passed via constructor or static factory methods:
+`var tpl = Template.Load("TestTemplate.tpl", "de", "en");`
+
+There are two language code parameters, first is the current language, and seconds is the default language.
+At the time when a template first loads, then the current language localization file will be inserted into the template, after that the default localization file will be inserted. If some localizable values are not exist in the current localization file, then they will be inserted from the default localization file.
+
+If the language code is not set via constructor or static factory methods, then the `Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName` will be used.
