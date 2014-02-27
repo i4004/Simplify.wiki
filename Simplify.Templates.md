@@ -6,7 +6,7 @@ Loading a template from a file located in a calling assembly directory:
 var tpl = Template.Load("TestTemplate.tpl");
 ```
 
-The TestTemplate.tpl file:
+The `TestTemplate.tpl` file:
 ```html
 <html>
 <body>
