@@ -50,7 +50,7 @@ var str = tpl.Get();
 `var tpl = new Template("C:\\Templates\\FilePath.Filename.tpl"));`
 
 
-## Template localization
+### Template localization
 If you want template to be localizable then you should create xml files in the same directory as a template file.
 Files should be named like `FooTemplate.tpl.en.xml`, if template file name is `FooTemplate.tpl`
 You can keep several files for each language, which you want to be localized, for example:
