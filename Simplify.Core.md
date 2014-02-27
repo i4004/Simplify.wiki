@@ -1,7 +1,7 @@
 Provides `IAssemblyInfo` interface and `AssemblyInfo` class to get assembly information.
 
 ### General usage
-`AssemblyInfo.Entry` ambient context provides information about Entry assembly.
+`AssemblyInfo.Entry` static ambient context provides information about Entry assembly.
 
 ### Custom usage
 `AssemblyInfo` can be instantiated to get specified assembly information:
