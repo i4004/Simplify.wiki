@@ -1,4 +1,4 @@
-Provides `ITemplate` interface and `Template` class for working text templates.
+Provides `ITemplate` interface and `Template` class for working with text templates.
 
 ### Basic example
 Loading a template from a file located in a calling assembly location directory:
@@ -45,6 +45,10 @@ var str = tpl.Get();
 * Loading a template from a string:
 `var tpl = new Template("some string", false);`
 * Loading a template from specified assembly embedded resources by:
-`var tpl = new Template(Assembly.GetAssembly(typeof (SomeClass), "FilePath.Filename.tpl"));`
+`var tpl = new Template(Assembly.GetAssembly(typeof (SomeClass)), "FilePath.Filename.tpl");`
 * Loading a template from full path:
 `var tpl = new Template("C:\\Templates\\FilePath.Filename.tpl"));`
+
+
+## Template localization
+Localization resources shoube
