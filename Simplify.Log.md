@@ -1,13 +1,9 @@
-Assembly content:
-
-* `ILogger` interface and `Logger` class for file-based log.
+Provides `ILogger` interface and `Logger` class for file-based log.
 
 ### General usage
-`Logger.Default` ambient context provides default logger
+`Logger.Default` ambient context provides default logger.
 
-* By default, data will be written to `Logs.log` file in current directory (calling assembly directory), or web-site root for APS.NET web-sites and WCF services, if a log file size will exceed limit of 5 mb, then it will be cleaned.
-
-* If `Logger` section will be available in `App.config` or `Web.config` file, then logger will loads configuration from that section.
+* By default, of no Logger configuration exist in config file, data will be written to `Logs.log` file in current directory (calling assembly location), or web-site root for APS.NET web-sites and WCF services, If a log file size will exceed a limit of 5 mb, then it will be cleaned.
 
 #### App.config configuration examples:
 
@@ -34,12 +30,13 @@ Assembly content:
 		<!-- Maximum file size in KB -->
 		<add key="MaxFileSize" value="5000"/>
 
-		<!-- Sends all the data written to log file to trace (visual Studio output window) -->
+		<!-- Sends a copy of a data written to the log file in to trace (visual Studio output window) -->
 		<add key="ShowTraceOutput" value="true"/>
 	</Logger>
 ```
 ### Custom usage
-Creates the logger with settings from MyLoggerSettings section in config file:
+`Logger` can be instantiated with specified settings section in config file.
+Fo example, from MyLoggerSettings section in config file:
 ```csharp
 var logger = new Logger("MyLoggerSettings");
 ```
