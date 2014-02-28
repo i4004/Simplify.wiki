@@ -20,8 +20,8 @@ Setting a data into the template variables:
 tpl.Set("SomeVariable", "footext");
 
 tpl.Add("Items", "1")
-.Add("Items", "2")
-.Add("Items", "3");
+	.Add("Items", "2")
+	.Add("Items", "3");
 
 ```
 
