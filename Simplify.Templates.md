@@ -15,7 +15,7 @@ The `TestTemplate.tpl` file:
 </body>
 ```
 
-Setting a data into template variables:
+Setting a data into the template variables:
 ```csharp
 tpl.Set("SomeVariable", "footext");
 
@@ -39,20 +39,20 @@ var str = tpl.Get();
 </body>
 ```
 
-### Another ways of template load
+### Another ways of template loading
 * Loading a template from an assembly embedded resources by:
 `var tpl = Template.FromManifest("FilePath.Filename.tpl");`
 * Loading a template from a string:
 `var tpl = new Template("some string", false);`
-* Loading a template from specified assembly embedded resources by:
+* Loading a template from a specified assembly embedded resources by:
 `var tpl = new Template(Assembly.GetAssembly(typeof (SomeClass)), "FilePath.Filename.tpl");`
-* Loading a template from full path:
+* Loading a template from a full path:
 `var tpl = new Template("C:\\Templates\\FilePath.Filename.tpl"));`
 
 
 ### Template localization
-If you want template to be localizable then you should create xml files in the same directory as a template file.
-Files should be named like `FooTemplate.tpl.en.xml`, if template file name is `FooTemplate.tpl`
+If you want a template to be localizable then you should create a xml file in the same directory as a template file.
+Files should be named like `FooTemplate.tpl.en.xml`, if a template file name is `FooTemplate.tpl`.
 You can keep several files for each language, which you want to be localized, for example:
 ```
 FooTemplate.tpl
