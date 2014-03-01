@@ -83,3 +83,43 @@ There are two language code parameters, first is the current language, and secon
 At the time when a template first loads, then the current language localization file will be inserted into the template, after that the default localization file will be inserted. If some localizable values are not exist in the current localization file, then they will be inserted from the default localization file.
 
 If the language code is not set via constructor or static factory methods, then the `Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName` will be used.
+
+### Building items list example
+
+The `MasterTemplate.tpl` file:
+```html
+<html>
+<body>
+{Links}
+</body>
+```
+
+The `FooLinkItem.tpl` file:
+```html
+a href="http://foolink/{ItemID}">{MyLinkLabel} {ItemID}</a>
+```
+
+The `FooLinkItem.tpl.en.xml` file:
+```xml
+<?xml version="1.0" encoding="utf-8"?>`
+<items>
+	<item name="MyLinkLabel" value="My item" />
+`</items>
+```
+
+The building links list code:
+
+```csharp
+var tpl = Template.Load("Templates/MasterTemplate.tpl");
+var itemTpl = Template.Load("Templates/FooLinkItem.tpl");
+
+foreach (var item in items)
+{
+	itemTpl.Set("ItemID", item.ID);
+
+	// Adding our generated item data to master template and rolling it back to initial, but localized state
+	tpl.Add("Links", itemTpl.GetAndRoll());
+}
+
+var str = tpl.Get();
+```
