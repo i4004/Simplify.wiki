@@ -25,7 +25,7 @@ Default initialization from `App.config` or `Web.config` file:
 </configuration>
 ```
 
-##### Mail sending example:
+Mail sending example:
 
 ```csharp
 MailSender.Default.Send("mymail@somedomain.com", "mailrecepient@somedomain.com", "Mail subject!", "Mail message, can be full HTML page");
