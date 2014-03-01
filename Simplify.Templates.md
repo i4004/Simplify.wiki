@@ -1,5 +1,8 @@
 Provides `ITemplate` interface and `Template` class for working with a text templates.
 
+With `Template` you can easily load text templates, localize them, insert data and get generated result.
+
+
 ### Basic example
 Loading a template from a file located in a calling assembly directory:
 ```csharp
