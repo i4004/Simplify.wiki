@@ -1,6 +1,6 @@
 Provides `ILogger` interface and `Logger` class for file-based log.
 
-With `Logger` you can write messages to a text log, including just some strings of exception data with full stack trace, line numbers including inner exceptions stack traces.
+With `Logger` you can write messages to a text log, including just some strings or exception data with full stack trace, line numbers and inner exceptions stack traces.
 
 Simple string log message example:
 ```
