@@ -2,12 +2,12 @@ Provides `ILogger` interface and `Logger` class for file-based log.
 
 With `Logger` you can write messages to a text log, including just some strings or exception data with full stack trace, line numbers and inner exceptions stack traces.
 
-##### Simple string log message example:
+Simple string log message example:
 ```
 [01.03.2014 18:24:11:330] Main : Hello world!!!
 ```
 
-##### Exception log message example:
+Exception log message example:
 ```
 [26.02.2014 13:39:00:023] NHibernate.Exceptions.GenericADOException : could not execute query
 [ select flightexcl0_.ID as ID5462_, flightexcl0_.FlightNumber as FlightNu2_5462_ from FlightsExcludeList flightexcl0_ ]
@@ -51,12 +51,12 @@ With `Logger` you can write messages to a text log, including just some strings 
 
 * By default, if no Logger configuration exist in config file, data will be written to `Logs.log` file in current directory (calling assembly location), or web-site root for APS.NET web-sites and WCF services, If a log file size will exceed a limit of 5 mb, then it will be cleaned.
 
-##### Writing a simple string to a log:
+Writing a simple string to a log:
 ```csharp
 Logger.Default.Write("Hello world!!!");
 ```
 
-##### Writing an exception to a log:
+Writing an exception to a log:
 ```csharp
 try
 {
@@ -68,7 +68,7 @@ catch (Exception e)
 }
 ```
 
-##### App.config configuration example:
+App.config configuration example:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
