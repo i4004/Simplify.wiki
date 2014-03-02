@@ -133,7 +133,7 @@ public class Service : MultiTaskServiceBase
 }
 ```
 
-## Windows-service base class
+## Windows-service installer base class
 
 `ServiceInstallerBase` class is allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
 
