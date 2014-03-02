@@ -7,4 +7,5 @@ Welcome to the Simplify wiki!
 * [Simplify.Log](https://github.com/i4004/Simplify/wiki/Simplify.Log)
 * [Simplify.Mail](https://github.com/i4004/Simplify/wiki/Simplify.Mail)
 * [Simplify.Templates](https://github.com/i4004/Simplify/wiki/Simplify.Templates)
+* [Simplify.WindowsServices](https://github.com/i4004/Simplify/wiki/Simplify.WindowsServices)
 * [Simplify.Xml](https://github.com/i4004/Simplify/wiki/Simplify.Xml)
