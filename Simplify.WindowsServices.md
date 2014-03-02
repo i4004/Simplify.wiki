@@ -1,11 +1,13 @@
 Provides `BasicServiceBase`, `MultiTaskServiceBase`, `SingleTaskServiceBase` windows-services base classes, `ServiceInstallerBase` installation base class.
 
 ## Windows-service base classes
-### BasicServiceBase example
+### BasicServiceBase
 
 BasicServiceBase class is best suitable for services which is working without timers, for example, TCP server or client.
 
-#### Service.cs
+#### Example
+
+##### Service.cs
 
 ```csharp
 public class Service : BasicServiceBase
@@ -25,14 +27,15 @@ public class Service : BasicServiceBase
 
 	public static bool OnRun()
 	{
-		// doing some actions, for example, open a TCP listener in asynchronous way
+		// doing some action, for example, open a TCP listener in asynchronous way
+		// OnRun method will be called only once
 
 		return true;
 	}
 }
 ```
 
-#### Program.cs
+##### Program.cs
 
 ```csharp
 static void Main()
@@ -41,15 +44,14 @@ static void Main()
 }
 ```
 
-### SingleTaskServiceBase example
+### SingleTaskServiceBase
 
-`SingleTaskServiceBase` class is best suitable for one-thread operations which is working by timer.
-In Initialize event you should call `InitializeTimer` method to set timer points, when the `Work` event should be raised.
+`SingleTaskServiceBase` class is best suitable for one-threaded operations which is working by timer.
+In `Initialize` event you should call `InitializeTimer` method to set a timer points when the `Work` event should be raised.
 
 `OnWork` method will be executed in a separated thread.
 
-You can set time points when the `Work` event will be raised or set specified interval:
-
+You can set a time points when the `Work` event will be raised or set a specified interval:
 
 Settings time points:
 ```csharp
@@ -67,7 +69,9 @@ settings interval (in milliseconds)
 InitializeTimer(0, 1000);
 ```
 
-#### Service.cs
+#### Example
+
+##### Service.cs
 
 ```csharp
 public class Service : SingleTaskServiceBase
