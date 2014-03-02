@@ -55,7 +55,7 @@ In `Initialize` event you should call `InitializeTimer` method to set a timer po
 
 You can set a time points when the `Work` event will be raised or set a specified interval:
 
-Settings time points:
+Setting time points:
 ```csharp
 InitializeTimer("12:00, 18:45");
 ```
@@ -66,7 +66,7 @@ InitializeTimer(timePoints);
 ```
 or
 
-settings interval (in milliseconds)
+setting interval (in milliseconds)
 ```csharp
 InitializeTimer(0, 1000);
 ```
