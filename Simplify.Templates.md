@@ -107,7 +107,7 @@ The `FooLinkItem.tpl.en.xml` file:
 `</items>
 ```
 
-Building links list code:
+Building links list:
 
 ```csharp
 var tpl = Template.Load("Templates/MasterTemplate.tpl");
@@ -117,7 +117,7 @@ foreach (var item in items)
 {
 	itemTpl.Set("ItemID", item.ID);
 
-	// Adding our generated item data to master template and rolling it back to initial, but localized state
+	// Adding our generated item data to the master template and rolling it back to initial, but localized state
 	tpl.Add("Links", itemTpl.GetAndRoll());
 }
 
