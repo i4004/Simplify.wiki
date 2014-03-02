@@ -95,3 +95,188 @@ public class Service : SingleTaskServiceBase
 	}
 }
 ```
+
+### MultiTaskServiceBase
+
+`MultiTaskServiceBase` class is the same as `SingleTaskServiceBase` but allows you to run multiple jobs at the same time (each job runs on a separated thread).
+In `Initialize` event you should call `AddJob` method to add a service jobs.
+
+#### Example
+
+##### Service.cs
+
+```csharp
+public class Service : MultiTaskServiceBase
+{
+	public Service()
+	{
+		Initialize += ServiceInitialize;
+	}
+
+	bool ServiceInitialize()
+	{
+		AddJob(new ServiceJob(OnWork1, "01:00"));
+		AddJob(new ServiceJob(OnWork2, 0, 60000));
+
+		return true;
+	}
+
+	private void OnWork1(object state)
+	{
+	}
+
+	private void OnWork2(object state)
+	{
+	}
+}
+```
+
+## Windows-service base class
+
+`ServiceInstallerBase` class is allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
+
+`Description` and `Title` fileds of specified assembly will be used as your service name and description.
+* `Title` will be used as a service ID
+* `Description` will be used as s service name and description (you will be able to see that information  in `Services.msc` after service will be installed).
+
+
+### Default ServiceInstallerBase usage
+
+```csharp
+[RunInstaller(true)]
+public class ServiceInstaller : ServiceInstallerBase
+{
+	public ServiceInstaller()
+		: base(Assembly.GetExecutingAssembly())
+	{
+	}
+}
+```
+
+### Specifying service "RunAs" user
+You can specify via configuration file a user name under which a service will be run.
+
+#### Installer example
+
+```csharp
+[RunInstaller(true)]
+public class ServiceInstaller : ServiceInstallerBase
+{
+	public ServiceInstaller()
+		// Enabling service to run as a specified user name and password from a configuration file
+		: base(Assembly.GetExecutingAssembly(), true)
+	{
+	}
+}
+```
+
+#### configuration example
+
+```xml
+<?xml version="1.0"?>
+
+<configuration>
+        <configSections>
+                <section name="ServiceInstallerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+        </configSections>
+
+        <ServiceInstallerSettings>
+                <add key="RunAsUserName" value="UserName"/>
+                <add key="RunAsUserPassword" value="UserPassword"/>
+        </ServiceInstallerSettings>
+</configuration>
+```
+
+_Note: you can specify any user, for example: domain user as "YourDomain\UserName"_
+
+## Full example
+
+##### Service.cs
+
+```csharp
+using System.IO;
+using Simplify.WindowsServices;
+
+namespace MyService
+{
+	public class Service : SingleTaskServiceBase
+	{
+		public Service()
+		{
+			Initialize += LoadSettings;
+			Work += OnRun;
+		}
+
+		private bool LoadSettings()
+		{
+			InitializeTimer("12:00");
+
+			return true;
+		}
+
+		public static void OnRun(object state)
+		{
+			File.WriteAllText("FooFile.txt", "Hello world!!!");
+		}
+	}
+}
+```
+
+##### Program.cs
+
+```csharp
+namespace MyService
+{
+	internal static class Program
+	{
+		/// <summary>
+		/// The main entry point for the application.
+		/// </summary>
+		private static void Main()
+		{
+			ServiceBase.Run(new Service());
+		}
+	}
+}
+```
+
+##### ServiceInstaller.cs
+
+```csharp
+using System.ComponentModel;
+using System.Reflection;
+using Simplify.WindowsServices;
+
+namespace MyService
+{
+	[RunInstaller(true)]
+	public class ServiceInstaller : ServiceInstallerBase
+	{
+		public ServiceInstaller()
+			: base(Assembly.GetExecutingAssembly())
+		{
+		}
+	}
+}
+```
+
+##### Install.bat
+
+```bat
+@ECHO OFF
+
+echo Installing MyService...
+c:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe /LogFile= /LogToConsole=true MyService.exe
+pause 
+```
+
+
+##### Uninstall.bat
+
+```bat
+@ECHO OFF
+
+echo Uninstalling MyService...
+c:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe /u /LogFile= /LogToConsole=true MyService.exe
+pause 
+```
