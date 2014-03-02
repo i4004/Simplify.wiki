@@ -206,7 +206,7 @@ namespace MyService
 		public Service()
 		{
 			Initialize += LoadSettings;
-			Work += OnRun;
+			Work += OnWork;
 		}
 
 		private bool LoadSettings()
@@ -216,7 +216,7 @@ namespace MyService
 			return true;
 		}
 
-		public static void OnRun(object state)
+		public static void OnWork(object state)
 		{
 			File.WriteAllText("FooFile.txt", "Hello world!!!");
 		}
