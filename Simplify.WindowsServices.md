@@ -1,5 +1,7 @@
 Provides `BasicServiceBase`, `MultiTaskServiceBase`, `SingleTaskServiceBase` windows-services base classes, `ServiceInstallerBase` installation base class.
 
+Allows you to simply create and use windows services.
+
 ## Windows-service base classes
 ### BasicServiceBase
 
