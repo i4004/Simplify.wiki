@@ -107,7 +107,7 @@ The `FooLinkItem.tpl.en.xml` file:
 `</items>
 ```
 
-The building links list code:
+Building links list code:
 
 ```csharp
 var tpl = Template.Load("Templates/MasterTemplate.tpl");
