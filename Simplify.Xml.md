@@ -10,7 +10,7 @@ public static string OuterXml(this XElement element);
 public static string InnerXml(this XElement element);
 ```
 
-### XML serializer
+### XML serializer (XmlSerializator)
 
 ```csharp
 // Serializes the specified items list to a XML string.
