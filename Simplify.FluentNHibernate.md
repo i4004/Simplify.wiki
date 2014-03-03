@@ -5,7 +5,7 @@ Provides:
 
 ### Configuration example
 
-#### Initializing configuration and ыession factory
+#### session factory configuration and creation
 ```csharp
 namespace MyApp.Database
 {
@@ -55,4 +55,4 @@ var user = session.GetObject(x => x.Name == "FooName");
 var users = session.GetList(x => x.Name.StartWith("A"));
 ```
 
-For more examples [see](https://github.com/i4004/Simplify/tree/master/Examples)
+### More examples [here](https://github.com/i4004/Simplify/tree/master/Examples)
