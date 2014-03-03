@@ -5,7 +5,7 @@ Provides:
 
 ### Configuration example
 
-#### session factory configuration and creation
+#### Session factory configuration and creation
 ```csharp
 namespace MyApp.Database
 {
