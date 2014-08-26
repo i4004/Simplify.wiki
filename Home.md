@@ -3,7 +3,7 @@ Welcome to the Simplify wiki!
 
 ### Simplify libraries documentation:
 
-* [Simplify.Core](https://github.com/i4004/Simplify/wiki/Simplify.Core)
+* [Simplify.System](https://github.com/i4004/Simplify/wiki/Simplify.System)
 * [Simplify.Cryptography](https://github.com/i4004/Simplify/wiki/Simplify.Cryptography)
 * [Simplify.Extensions](https://github.com/i4004/Simplify/wiki/Simplify.Extensions)
 * [Simplify.FluentNHibernate](https://github.com/i4004/Simplify/wiki/Simplify.FluentNHibernate)
