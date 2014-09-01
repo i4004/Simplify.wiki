@@ -1,3 +1,7 @@
+Provides classes to get assembly information and ambient context for wrapping `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties.
+
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.System/)
+
 Getting assembly information
 ===
 
