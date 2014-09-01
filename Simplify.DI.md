@@ -12,7 +12,7 @@ Another container providers available:
 * [Simplify.DI.Provider.SimpleInjector](https://github.com/i4004/Simplify/tree/master/src/Simplify.DI.Provider.SimpleInjector) ([SimpleInjector](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.SimpleInjector/)
 * [Simplify.DI.Provider.CastleWindsor](https://github.com/i4004/Simplify/tree/master/src/Simplify.DI.Provider.CastleWindsor) ([CastleWindsor](http://www.castleproject.org/projects/windsor/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.CastleWindsor/)
 
-Main IOC container interface is `IDIContainerProvider`
+Main IOC container interface is [IDIContainerProvider](https://github.com/i4004/Simplify/blob/master)
 
 ### Examples
 #### Entities
