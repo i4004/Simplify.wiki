@@ -21,6 +21,8 @@ Provides `ITimeProvider` interface and `TimeProvider` class for mocking and usin
 
 With `TimeProvider.Current` ambient context you can easily get actual `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties or mock them when you want.
 
+By default `TimeProvider.Current` initialized with SystemTimeProvider class which wraps system `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties.
+
 ### Usage example
 
 ```csharp
