@@ -2,6 +2,7 @@ Provides `ITemplate` interface and `Template` class for working with a text temp
 
 With `Template` you can easily load text templates, localize them, insert data and get generated result.
 
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Templates/)
 
 ### Basic example
 Loading a template from a file located in a calling assembly directory:
