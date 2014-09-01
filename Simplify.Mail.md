@@ -2,6 +2,8 @@ Provides `IMailSender` interface and `MailSender` class for simple e-mail sendin
 
 With mail sender your can easily send mail messages.
 
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Mail/)
+
 ### General usage
 `MailSender.Default` ambient context provides default mail sender.
 
