@@ -5,6 +5,7 @@ Welcome to the Simplify wiki!
 
 * [Simplify.System](https://github.com/i4004/Simplify/wiki/Simplify.System)
 * [Simplify.Cryptography](https://github.com/i4004/Simplify/wiki/Simplify.Cryptography)
+* [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI)
 * [Simplify.Extensions](https://github.com/i4004/Simplify/wiki/Simplify.Extensions)
 * [Simplify.FluentNHibernate](https://github.com/i4004/Simplify/wiki/Simplify.FluentNHibernate)
 * [Simplify.Log](https://github.com/i4004/Simplify/wiki/Simplify.Log)
