@@ -1,4 +1,7 @@
 Provides system classes extensions.
+
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Extensions/)
+
 ### Bytes extensions
 
 ```csharp
