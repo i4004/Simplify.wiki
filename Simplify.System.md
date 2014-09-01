@@ -1,3 +1,6 @@
+Getting assembly information
+===
+
 Provides `IAssemblyInfo` interface and `AssemblyInfo` class to get assembly information.
 
 With `AssemblyInfo` you can get assembly version, product name, description, copyright, company name information.
@@ -11,3 +14,26 @@ With `AssemblyInfo` you can get assembly version, product name, description, cop
  var assemblyInfo = new AssemblyInfo(Assembly.GetAssembly(typeof(SomeClass)));
 ```
 
+Mocking DateTime.Now, DateTime.UtcNow, DateTime.Today
+===
+
+Provides `ITimeProvider` interface and `TimeProvider` class for mocking and using `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties.
+
+With `TimeProvider.Current` ambient context you can easily get actual `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties or mock them when you want.
+
+### Usage example
+
+```csharp
+// Will return actual DateTime.Now
+ var currentTime = TimeProvider.Current.Now;
+```
+### Mocking example with Moq
+
+```csharp
+var fakeTimeProvider = new Mock<ITimeProvider>();
+fakeTimeProvider.SetupGet(x => x.Now).Returns(new DateTime(2014, 10, 10));
+TimeProvider.Current = fakeTimeProvider.Object;
+
+// Will return fake value
+var time = TimeProvider.Current.Now;
+```
