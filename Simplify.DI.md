@@ -1,5 +1,5 @@
 Provides `DIContainer.Current` ambient context as centralized IOC container.
-Provides Interfaces for creation IOC container providers(wrappers).
+Provides unified Interface for creation IOC container providers (wrappers).
 
 Using `DIContainer.Current` and respective container provider you can switch between any IOC container without rewriting your code.
 Also as a centralized IOC container you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user ([example using it in framework](https://github.com/i4004/AcspNet/tree/develop)).
@@ -90,7 +90,7 @@ DIContainer.Current.Register<IFoo>(p => new Foo2(p.Resolve<IBar>(), "Test"), Lif
 ##### Lifetime scope usage
 
 ```csharp
-// Note, what scope.Container actually it is the same container as DIContainer.Current, for example, if using SimpleInjector, but with DryIoc it will be child container provider.
+// Note, what scope.Container actually it is the same container as DIContainer.Current, for example, if using SimpleInjector, but with DryIoc it will be child container.
 using (var scope = DIContainer.Current.BeginLifetimeScope())
 {
 	var myObject = scope.Container.Resolve<IFoo>();
