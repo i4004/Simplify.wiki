@@ -3,6 +3,8 @@ Provides:
 * NHibernate `ISession` extensions which allows you to write queries with lambda expressions
 * `SchemaExporter`
 
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.FluentNHibernate/)
+
 ### Configuration example
 
 #### Session factory configuration and creation
