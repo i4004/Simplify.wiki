@@ -1,5 +1,7 @@
 Provides XML extension functions and `XmlSerializator`.
 
+Available at nuget as [binary package](https://www.nuget.org/packages/Simplify.Xml/) or [source package](https://www.nuget.org/packages/Simplify.Xml.Sources/)
+
 ### XML extensions
 
 ```csharp
