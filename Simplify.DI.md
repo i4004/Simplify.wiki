@@ -8,6 +8,105 @@ Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.D
 
 By default `DIContainer.Current` initialized with `DryIocDIProvider` container provider (**Unstable!**)
 
-Another container providers available for:
-* [SimpleInjector](https://github.com/i4004/Simplify/tree/master/src/Simplify.DI.Provider.SimpleInjector), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.SimpleInjector/)
-* [CastleWindsor](https://github.com/i4004/Simplify/tree/master/src/Simplify.DI.Provider.CastleWindsor), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.CastleWindsor/)
+Another container providers available:
+* [Simplify.DI.Provider.SimpleInjector](https://github.com/i4004/Simplify/tree/master/src/Simplify.DI.Provider.SimpleInjector) ([SimpleInjector](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.SimpleInjector/)
+* [Simplify.DI.Provider.CastleWindsor](https://github.com/i4004/Simplify/tree/master/src/Simplify.DI.Provider.CastleWindsor) ([CastleWindsor](http://www.castleproject.org/projects/windsor/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.CastleWindsor/)
+
+Main IOC container interface is `IDIContainerProvider`
+
+### Examples
+#### Entities
+
+```csharp
+public interface IFoo
+{		
+}
+
+public class Foo : IFoo
+{
+	public Foo(IBar bar)
+	{			
+	}
+}
+
+public class Foo2 : IFoo
+{
+	public Foo2(IBar bar, string someParameter)
+	{
+	}
+}
+
+public interface IBar
+{		
+}
+
+public class Bar : IBar
+{		
+}
+
+public class Bar2 : IBar
+{
+	public Bar2(string someParameter)
+	{			
+	}
+}
+```
+
+#### Registration
+
+```csharp
+// Simple registration
+DIContainer.Current.Register<IBar, Bar>();
+DIContainer.Current.Register<IFoo, Foo>();
+
+// Registration with delegate
+DIContainer.Current.Register<IBar>(p => new Bar2("test"));
+```
+
+#### Resolve
+
+```csharp
+var myObj = DIContainer.Current.Resolve<IBar>();
+```
+
+### Scopes
+
+3 type of scopes available:
+* Singleton (default scope) only one instance will be created be container
+* Transient, new instance will be created on every Resolve request
+* PerLifetimeScope, only one instance will be created for current lifetime scope
+
+#### Using PerLifetimeScope scope
+
+##### Lifetime scope registration
+```csharp
+// Simple registration
+DIContainer.Current.Register<IBar, Bar>(LifetimeType.PerLifetimeScope);
+
+// Any dependency while registration with delegate should be resolved with delegate parameter `p`, it is current scope resolve provider.
+DIContainer.Current.Register<IFoo>(p => new Foo2(p.Resolve<IBar>(), "Test"), LifetimeType.PerLifetimeScope);
+```
+
+##### Lifetime scope usage
+
+```csharp
+// Note, what scope.Container actually it is the same container as DIContainer.Current, for example, if using SimpleInjector, but with DryIoc it will be child container provider.
+using (var scope = DIContainer.Current.BeginLifetimeScope())
+{
+	var myObject = scope.Container.Resolve<IFoo>();
+}
+```
+
+### Registration specific to IOC container
+
+You can use any IOC container to directly register types or perform specific actions, for example, with Simple Injector:
+
+```csharp
+var container = new SimpleInjector.Container();
+container.RegisterSingle<SimpleInjectorDIProvider>();
+container.Verify();
+	
+var provider = new SimpleInjectorDIProvider();
+provider.Container = _container;
+DIContainer.Current = provider;
+```
