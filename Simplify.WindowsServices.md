@@ -2,6 +2,8 @@ Provides `BasicServiceBase`, `MultiTaskServiceBase`, `SingleTaskServiceBase` win
 
 Allows you to simply create and use windows services.
 
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.WindowsServices/)
+
 ## Windows-service base classes
 ### BasicServiceBase
 
