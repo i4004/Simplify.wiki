@@ -2,7 +2,7 @@ Provides `DIContainer.Current` ambient context as centralized IOC container.
 Provides unified Interface for creation IOC container providers (wrappers).
 
 Using `DIContainer.Current` and respective container provider you can switch between any IOC container without rewriting your code.
-Also as a centralized IOC container you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user ([example using it in framework](https://github.com/i4004/AcspNet/tree/develop)).
+Also as a centralized IOC container you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user ([example using it in framework](https://github.com/i4004/AcspNet/blob/develop/src/AcspNet/Bootstrapper/BaseAcspNetBootstrapper.cs)).
 
 Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI/)
 
