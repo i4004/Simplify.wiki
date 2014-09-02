@@ -72,7 +72,7 @@ var myObj = DIContainer.Current.Resolve<IBar>();
 ### Scopes
 
 3 type of scopes available:
-* Singleton (default scope) only one instance will be created be container
+* Singleton (default scope) only one instance will be created per container
 * Transient, new instance will be created on every Resolve request
 * PerLifetimeScope, only one instance will be created for current lifetime scope
 
