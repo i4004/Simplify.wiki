@@ -58,7 +58,7 @@ static void Main()
 
 You can specify timer intervals in seconds or just set a [Ncrontab](https://code.google.com/p/ncrontab/) expression for timer.
 This options should be set via `App.config` file. If no settings specifed in config file, then the timer will be executed once every minute.
-If both timer interval and Crontab expression specified in the config file, then the crontab expression will be used instead.
+If both timer interval and crontab expression specified in the config file, then the crontab expression will be used instead.
 
 #### Example
 
