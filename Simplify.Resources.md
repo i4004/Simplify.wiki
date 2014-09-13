@@ -1,8 +1,8 @@
-Provides `StringTable.Entry` ambient context and  class and `ResourcesStringTable`, 'IResourcesStringTable' for getting string from assembly resource files.
+Provides `StringTable.Entry` ambient context and `ResourcesStringTable`, `IResourcesStringTable` for getting strings from assembly resource files.
 
 Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Resources/)
 
-### Basing example
+### Basic example
 
 Getting string from executing assembly:
 
@@ -10,10 +10,10 @@ Getting string from executing assembly:
 var str = StringTable.Entry["FooString"];
 ```
 
-Resource file should be named ProgramResources.resx and set as `Embedded Resource`.
+Resource file should be named `ProgramResources.resx` and set as `Embedded Resource`.
 Assembly default namespace should be equal to assembly name.
 
-### Costom ResourcesStringTable
+### Custom ResourcesStringTable
 
 You can create a custom `ResourcesStringTable` class instance with custom assembly from which to get resources:
 ```csharp
