@@ -47,7 +47,7 @@ var str = tpl.Get();
 * Loading a template from an assembly embedded resources by:
 `var tpl = Template.FromManifest("FilePath.Filename.tpl");`
 * Loading a template from a string:
-`var tpl = new Template("some string", false);`
+`var tpl = Template.FromString("some string");` or `var tpl = new Template("some string", false);`
 * Loading a template from a specified assembly embedded resources by:
 `var tpl = new Template(Assembly.GetAssembly(typeof (SomeClass)), "FilePath.Filename.tpl");`
 * Loading a template from a full path:
@@ -123,4 +123,40 @@ foreach (var item in items)
 }
 
 var str = tpl.Get();
+```
+
+### Model binding example
+
+The `MyTemplate.tpl` file:
+```html
+{Model.Prop1}
+{Model.Prop2}
+{Model.Prop3}
+```
+
+The model:
+```csharp
+public class MyClass
+{
+	public string Prop1 { get; set; }
+	public int Prop2 { get; set; }
+	public DateTime Prop3 { get; set; }
+}
+```
+
+Setting model to template:
+```csharp
+var obj = new MyClass {Prop1 = "Foo", Prop2 = 5, Prop3 = new DateTime(2014, 09, 13)};
+var tpl = Template.Load("MyTemplate.tpl");
+
+tpl.Model(obj).With(x => x.Prop3, x => x.ToString("dd.MM.yyyy")).Set();
+
+var str = tpl.Get();
+```
+
+`str` will contain:
+```html
+Foo
+5
+09.13.2014
 ```
