@@ -87,6 +87,9 @@ var mailSender = new MailSender("MyMailSenderSettings");
 
 		<!-- Setting anti-spam pool message life time (min), default value is 120 -->
 		<add key="AntiSpamPoolMessageLifeTime" value="120"/>
+
+		<!-- Enables SSL for connection (default value is: false) -->
+		<add key="EnableSsl" value="true"/>
 	</MailSenderSettings>
 </configuration>
 ```
