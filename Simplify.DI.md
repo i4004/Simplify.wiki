@@ -61,6 +61,9 @@ DIContainer.Current.Register<IFoo, Foo>();
 
 // Registration with delegate
 DIContainer.Current.Register<IBar>(p => new Bar2("test"));
+
+// Registration with delegate and type resolve
+DIContainer.Current.Register<IFoo>(p => new Foo2(p.Resolve<IBar>(), "test"));
 ```
 
 #### Resolve
