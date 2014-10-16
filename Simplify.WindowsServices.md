@@ -1,4 +1,4 @@
-Provides `BasicServiceHandler`, `SingleTaskServiceHandler`, `MultitaskTaskServiceHandler ` windows-services base classes, `ServiceInstallerBase` installation base class.
+Provides `BasicServiceHandler`, `SingleTaskServiceHandler`, `MultitaskServiceHandler ` windows-services base classes, `ServiceInstallerBase` installation base class.
 
 Allows you to simply create and use windows services. Every user class instance will be instantiated using [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your windows services.
 
@@ -166,9 +166,9 @@ static void OnException(ServiceExceptionArgs args)
 	Console.Write(args.Exception.Message);
 }
 ```
-### MultitaskTaskServiceHandler
+### MultitaskServiceHandler
 
-`MultitaskTaskServiceHandler` class is best suitable for multiple task services.
+`MultitaskServiceHandler` class is best suitable for multiple task services.
 
 It is the same as `SingleTaskServiceHandler` but allows you to specify multiple working classes/methods.
 You can add multiple jobs with different timer intervals/crontab expressions.
@@ -177,7 +177,7 @@ You can use single class with multiple methods, each specified method will be la
 
 #### Example
 
-[MultitaskTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.MultitaskExample)
+[MultitaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.MultitaskExample)
 
 ##### Program.cs
 
@@ -185,7 +185,7 @@ You can use single class with multiple methods, each specified method will be la
 static void Main()
 {
 	// Handler creation
-	var handler = new MultitaskTaskServiceHandler();
+	var handler = new MultitaskServiceHandler();
 
 	// Jobs addition
 
