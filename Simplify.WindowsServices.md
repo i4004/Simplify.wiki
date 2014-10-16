@@ -189,7 +189,7 @@ static void Main()
 
 	// Jobs addition
 
-	// If configuration section is not specified then 'YourClassName + Service' section name will be used
+	// If configuration section is not specified then 'YourClassName + Settings' section name will be used
 	handler.AddJob<TaskProcessor1>(true);
 
 	// Manually specified section name and invoke method name
