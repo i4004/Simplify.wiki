@@ -1,40 +1,31 @@
-Provides `BasicServiceBase`, `MultiTaskServiceBase`, `SingleTaskServiceBase` windows-services base classes, `ServiceInstallerBase` installation base class.
+Provides `BasicServiceHandler`, `SingleTaskServiceHandler` windows-services base classes, `ServiceInstallerBase` installation base class.
 
-Allows you to simply create and use windows services.
+Allows you to simply create and use windows services. Every user class instance will be instantiated using [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your windows services.
 
 Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.WindowsServices/)
 
 ## Windows-service base classes
-### BasicServiceBase
 
-BasicServiceBase class is best suitable for services which is working without timers, for example, TCP server or client.
+To use Simplify.WindowsServices, you should create a class with `Run` method in it and pass this class to handler as a type parameter.
+Run method will be invoked by the handler class, in this method you should start your windows service processing logic.
+Your class instance will be created using IOC container `Simplify.DI`, so you can registed any types from which your class depends via `DIContainer.Current` and they will be automatically resolved.
+
+`Run` method can be `Run()` or `Run(string ServiceName)` if you want to get service name in it.
+
+### BasicServiceHandler
+
+BasicServiceHandler class is best suitable for services which is working without timers, for example, TCP server or client.
 
 #### Example
 
-##### Service.cs
+##### MyClass.cs
 
 ```csharp
-public class Service : BasicServiceBase
+public class MyClass
 {
-	public Service()
+	public void Run()
 	{
-		Initialize += LoadSettings;
-		Run += OnRun;
-	}
-
-	private bool LoadSettings()
-	{
-		// Loading settings
-
-		return true;
-	}
-
-	public static bool OnRun()
-	{
-		// doing some action, for example, open a TCP listener in asynchronous way
-		// OnRun method will be called only once
-
-		return true;
+		// Some task
 	}
 }
 ```
@@ -44,96 +35,139 @@ public class Service : BasicServiceBase
 ```csharp
 static void Main()
 {
-	ServiceBase.Run(new Service());
+	ServiceBase.Run(new BasicServiceHandler<MyClass>(true));
 }
 ```
 
-### SingleTaskServiceBase
+The true parameter indicates what `ServiceProcess` class will be automatically registered in `DIContainer.Current` like `DIContainer.Current.Register<MyClass>();`
+otherwise you should do it manually:
 
-`SingleTaskServiceBase` class is best suitable for one-threaded operations which is working by timer.
-In `Initialize` event you should call `InitializeTimer` method to set a timer points when the `Work` event should be raised.
-
-`OnWork` method will be executed in a separated thread.
-
-You can set a time points when the `Work` event will be raised or set a specified interval:
-
-Setting time points:
 ```csharp
-InitializeTimer("12:00, 18:45");
+static void Main()
+{
+	DIContainer.Current.Register<MyClass>();
+	ServiceBase.Run(new BasicServiceHandler<MyClass>());
+}
 ```
-```csharp
-var timePoints = new List<DateTime>();
-...
-InitializeTimer(timePoints);
-```
-or
 
-setting interval (in milliseconds)
-```csharp
-InitializeTimer(0, 1000);
-```
+### SingleTaskServiceHandler
+
+`SingleTaskServiceHandler` class is best suitable for single task operation which is working by timer.
+
+`MyClass` instance will be instantiated by the timer every time and `MyClass.Run` method will be invoked.
+
+You can specify timer intervals in seconds or just set a [Ncrontab](https://code.google.com/p/ncrontab/) expression for timer.
+This options should be set via `App.config` file. If no settings specifed in config file, then the timer will be executed once every minute.
+If both timer interval and crontab expression specified in the config file, then the crontab expression will be used instead.
 
 #### Example
 
-##### Service.cs
+##### App.config
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+	<configSections>
+		<section name="ServiceSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+	</configSections>
+
+	<ServiceSettings>
+		<!-- Specifying crontab expression -->
+		<add key="CrontabExpression" value="* * * * *" />
+
+		<!-- Or specifying timer interval in seconds -->
+		<add key="ProcessingInterval" value="30" />
+	</ServiceSettings>
+</configuration>
+```
+
+For crontab expression examples [see](https://code.google.com/p/ncrontab/wiki/CrontabExamples)
+
+[SingleTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.SingleTaskExample)
+
+
+##### MyClass.cs
 
 ```csharp
-public class Service : SingleTaskServiceBase
+public class MyClass
 {
-	public Service()
+	public void Run()
 	{
-		Initialize += LoadSettings;
-		Work += OnWork;
-	}
-
-	private bool LoadSettings()
-	{
-		InitializeTimer("12:00, 18:45");
-
-		return true;
-	}
-
-	private void OnWork(object state)
-	{
-		// doing some periodical work
+		// Some task
 	}
 }
 ```
 
-### MultiTaskServiceBase
-
-`MultiTaskServiceBase` class is the same as `SingleTaskServiceBase` but allows you to run multiple jobs at the same time (each job runs on a separated thread).
-In `Initialize` event you should call `AddJob` method to add a service jobs.
-
-#### Example
-
-##### Service.cs
+##### Program.cs
 
 ```csharp
-public class Service : MultiTaskServiceBase
+static void Main()
 {
-	public Service()
-	{
-		Initialize += ServiceInitialize;
-	}
+	ServiceBase.Run(new SingleTaskServiceHandler<MyClass>(true));
+}
+```
 
-	bool ServiceInitialize()
-	{
-		AddJob(new ServiceJob(OnWork1, "01:00"));
-		AddJob(new ServiceJob(OnWork2, 0, 60000));
+#### DI example
 
-		return true;
-	}
+```csharp
+public interface IMyClass2
+{
+	SomeMethod();
+}
 
-	private void OnWork1(object state)
-	{
-	}
-
-	private void OnWork2(object state)
+public class MyClass2 : IMyClass2
+{
+	public SomeMethod()
 	{
 	}
 }
+
+public class MyClass
+{
+	private IMyClass2 _myclass2;
+
+	public MyClass(IMyClass2 myclass2)
+	{
+		_myclass2 = myclass2;
+	}
+
+	public void Run()
+	{
+		_myclass2.SomeMethod();
+	}
+}
 ```
+
+##### Program.cs
+
+```csharp
+static void Main()
+{
+	DIContainer.Current.Register<IMyClass2, MyClass2>();
+	DIContainer.Current.Register<MyClass>();
+
+	ServiceBase.Run(new SingleTaskServiceHandler<MyClass>());
+}
+```
+
+#### Exceptions catching which can be thrown when resolving instances by Simplify.DI in handler:
+
+```csharp
+static void Main()
+{
+	var handler = new SingleTaskServiceHandler<MyClass>();
+
+	handler.OnException += OnException;
+	ServiceBase.Run(handler);
+}
+
+static void OnException(ServiceExceptionArgs args)
+{
+	Console.Write(args.ServiceName);
+	Console.Write(args.Exception.Message);
+}
+```
+
 
 ## Windows-service installer base class
 
@@ -180,107 +214,15 @@ public class ServiceInstaller : ServiceInstallerBase
 <?xml version="1.0"?>
 
 <configuration>
-        <configSections>
-                <section name="ServiceInstallerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-        </configSections>
+		<configSections>
+				<section name="ServiceInstallerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+		</configSections>
 
-        <ServiceInstallerSettings>
-                <add key="RunAsUserName" value="UserName"/>
-                <add key="RunAsUserPassword" value="UserPassword"/>
-        </ServiceInstallerSettings>
+		<ServiceInstallerSettings>
+				<add key="RunAsUserName" value="UserName"/>
+				<add key="RunAsUserPassword" value="UserPassword"/>
+		</ServiceInstallerSettings>
 </configuration>
 ```
 
 _Note: you can specify any user, for example: domain user as "YourDomain\UserName"_
-
-## Full example
-
-##### Service.cs
-
-```csharp
-using System.IO;
-using Simplify.WindowsServices;
-
-namespace MyService
-{
-	public class Service : SingleTaskServiceBase
-	{
-		public Service()
-		{
-			Initialize += LoadSettings;
-			Work += OnWork;
-		}
-
-		private bool LoadSettings()
-		{
-			InitializeTimer("12:00");
-
-			return true;
-		}
-
-		public static void OnWork(object state)
-		{
-			File.WriteAllText("FooFile.txt", "Hello world!!!");
-		}
-	}
-}
-```
-
-##### Program.cs
-
-```csharp
-namespace MyService
-{
-	internal static class Program
-	{
-		/// <summary>
-		/// The main entry point for the application.
-		/// </summary>
-		private static void Main()
-		{
-			ServiceBase.Run(new Service());
-		}
-	}
-}
-```
-
-##### ServiceInstaller.cs
-
-```csharp
-using System.ComponentModel;
-using System.Reflection;
-using Simplify.WindowsServices;
-
-namespace MyService
-{
-	[RunInstaller(true)]
-	public class ServiceInstaller : ServiceInstallerBase
-	{
-		public ServiceInstaller()
-			: base(Assembly.GetExecutingAssembly())
-		{
-		}
-	}
-}
-```
-
-##### Install.bat
-
-```bat
-@ECHO OFF
-
-echo Installing MyService...
-c:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe /LogFile= /LogToConsole=true MyService.exe
-pause 
-```
-
-
-##### Uninstall.bat
-
-```bat
-@ECHO OFF
-
-echo Uninstalling MyService...
-c:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe /u /LogFile= /LogToConsole=true MyService.exe
-pause 
-```
