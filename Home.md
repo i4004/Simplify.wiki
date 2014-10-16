@@ -3,7 +3,6 @@ Welcome to the Simplify wiki!
 
 ### Simplify libraries documentation:
 
-* [Simplify.AutomatedWindowsServices](https://github.com/i4004/Simplify/wiki/Simplify.AutomatedWindowsServices)
 * [Simplify.Cryptography](https://github.com/i4004/Simplify/wiki/Simplify.Cryptography)
 * [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI)
 * [Simplify.Extensions](https://github.com/i4004/Simplify/wiki/Simplify.Extensions)
