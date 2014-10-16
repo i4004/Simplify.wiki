@@ -1,4 +1,4 @@
-Provides `BasicServiceHandler`, `SingleTaskServiceHandler` windows-services base classes, `ServiceInstallerBase` installation base class.
+Provides `BasicServiceHandler`, `SingleTaskServiceHandler`, `MultitaskTaskServiceHandler ` windows-services base classes, `ServiceInstallerBase` installation base class.
 
 Allows you to simply create and use windows services. Every user class instance will be instantiated using [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your windows services.
 
