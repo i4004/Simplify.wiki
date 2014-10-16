@@ -85,7 +85,6 @@ For crontab expression examples [see](https://code.google.com/p/ncrontab/wiki/Cr
 
 [SingleTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.SingleTaskExample)
 
-
 ##### MyClass.cs
 
 ```csharp
@@ -167,7 +166,97 @@ static void OnException(ServiceExceptionArgs args)
 	Console.Write(args.Exception.Message);
 }
 ```
+### MultitaskTaskServiceHandler
 
+`MultitaskTaskServiceHandler` class is best suitable for multiple task services.
+
+It is the same as `SingleTaskServiceHandler` but allows you to specify multiple working classes/methods.
+You can add multiple jobs with different timer intervals/crontab expressions.
+
+You can use single class with multiple methods, each specified method will be lauched by respective task (new class instance will be created), or just use multiple classes.
+
+#### Example
+
+[MultitaskTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.MultitaskExample)
+
+##### Program.cs
+
+```csharp
+static void Main()
+{
+	// Handler creation
+	var handler = new MultitaskTaskServiceHandler();
+
+	// Jobs addition
+
+	// If configuration section is not specified then 'YourClassName + Service' section name will be used
+	handler.AddJob<TaskProcessor1>(true);
+
+	// Manually specified section name and invoke method name
+	handler.AddJob<TaskProcessor1>("TaskProcessor1SecondTaskSettings", "RunTask2");
+
+	// Registering class manually
+
+	DIContainer.Current.Register<TaskProcessor2>();
+	handler.AddJob<TaskProcessor2>();
+
+	ServiceBase.Run(handler);
+}
+```
+
+##### TaskProcessor1.cs
+
+```csharp
+public class TaskProcessor1
+{
+	public void Run()
+	{
+		Debug.WriteLine("TaskProcessor1 Run executed");
+	}
+
+	public void RunTask2()
+	{
+		Debug.WriteLine("TaskProcessor1 RunTask2 executed");
+	}
+}
+```
+
+##### TaskProcessor2.cs
+
+```csharp
+public class TaskProcessor2
+{
+	public void Run()
+	{
+		Debug.WriteLine("TaskProcessor2 Run executed");
+	}
+}
+```
+
+##### App.config
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+	<configSections>
+		<section name="TaskProcessor1Settings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+		<section name="TaskProcessor1SecondTaskSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+		<section name="TaskProcessor2Settings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+	</configSections>
+
+	<TaskProcessor1Settings>
+		<add key="CrontabExpression" value="*/2 * * * *" />
+	</TaskProcessor1Settings>
+
+	<TaskProcessor1SecondTaskSettings>
+		<add key="ProcessingInterval" value="30" />
+	</TaskProcessor1SecondTaskSettings>
+
+	<TaskProcessor2Settings>
+		<add key="ProcessingInterval" value="45" />
+	</TaskProcessor2Settings>
+</configuration>
+```
 
 ## Windows-service installer base class
 
