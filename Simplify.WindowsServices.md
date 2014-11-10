@@ -83,6 +83,8 @@ If both timer interval and crontab expression specified in the config file, then
 
 For crontab expression examples [see](https://code.google.com/p/ncrontab/wiki/CrontabExamples)
 
+Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * * *|0 12 * * Mon`
+
 [SingleTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.SingleTaskExample)
 
 ##### MyClass.cs
