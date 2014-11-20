@@ -39,7 +39,7 @@ static void Main()
 }
 ```
 
-The true parameter indicates what `ServiceProcess` class will be automatically registered in `DIContainer.Current` like `DIContainer.Current.Register<MyClass>();`
+The true parameter indicates what `MyClass` class will be automatically registered in `DIContainer.Current` like `DIContainer.Current.Register<MyClass>();`
 otherwise you should do it manually:
 
 ```csharp
