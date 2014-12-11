@@ -58,3 +58,17 @@ var users = session.GetList(x => x.Name.StartWith("A"));
 ```
 
 ### More examples [here](https://github.com/i4004/Simplify/tree/master/src/Examples)
+
+### Tracing SQL queries
+Executed SQL queries can be displayed in console/(VS output window) by setting `ShowSql` option in settings:
+
+```xml
+﻿<?xml version="1.0" encoding="utf-8"?>
+        <MyDatabaseConnectionSettings>
+                ...
+                <!-- Default value is: false -->
+                <add key="ShowSql" value="true" />
+                ...
+        </MyDatabaseConnectionSettings>
+</configuration>
+```
