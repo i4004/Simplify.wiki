@@ -65,16 +65,34 @@ FooTemplate.tpl.de.xml
 FooTemplate.tpl.ru.xml
 ```
 
-Localization file example:
+Localization file `FooTemplate.tpl.de.xml` example:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>`
 <items>
 	<item name="LocalizableVariable" value="Test" />
+`</items>
+```
+
+Localization file `FooTemplate.tpl.en.xml` example
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>`
+<items>
+	<item name="LocalizableVariable" value="Test default" />
 	<item name="LocalizableVariable2">
-		<a href="#">localizable data</a>
+		<a href="#">localizable data default</a>
 	</item>
 `</items>
+```
+
+Template file`FooTemplate.tpl` example:
+```html
+<html>
+<body>
+<div>{LocalizableVariable}</div>
+<div>{LocalizableVariable2}</div>
+</body>
 ```
 
 Language codes should be passed via constructor or static factory methods:
@@ -84,6 +102,22 @@ There are two language code parameters, first is the current language, and secon
 At the time when a template first loads, then the current language localization file will be inserted into the template, after that the default localization file will be inserted. If some localizable values are not exist in the current localization file, then they will be inserted from the default localization file.
 
 If the language code is not set via constructor or static factory methods, then the `Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName` will be used.
+
+Output example:
+
+```csharp
+var tpl = Template.Load("FooTemplate.tpl", "de", "en");
+var str = tpl.Get();
+```
+
+`str` will contain:
+```html
+<html>
+<body>
+<div>Test</div>
+<div><a href="#">localizable data default</a></div>
+</body>
+```
 
 ### Building items list example
 
