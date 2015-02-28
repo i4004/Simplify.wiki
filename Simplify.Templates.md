@@ -131,7 +131,7 @@ The `MasterTemplate.tpl` file:
 
 The `FooLinkItem.tpl` file:
 ```html
-a href="http://foolink/{ItemID}">{MyLinkLabel} {ItemID}</a><br />
+<a href="http://foolink/{ItemID}">{MyLinkLabel} {ItemID}</a><br />
 ```
 
 The `FooLinkItem.tpl.en.xml` file:
