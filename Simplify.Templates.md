@@ -145,6 +145,14 @@ The `FooLinkItem.tpl.en.xml` file:
 Building links list:
 
 ```csharp
+class MyItem
+{
+	public int ID { get; set; }
+}
+
+...
+
+var items = new List<MyItem> { {ID = 1}, {ID = 2}, {ID = 3}};
 var tpl = Template.Load("Templates/MasterTemplate.tpl");
 var itemTpl = Template.Load("Templates/FooLinkItem.tpl");
 
@@ -157,6 +165,16 @@ foreach (var item in items)
 }
 
 var str = tpl.Get();
+```
+
+`str` will contain:
+```html
+<html>
+<body>
+<a href="http://foolink/1">My item 1</a><br />
+<a href="http://foolink/2">My item 2</a><br />
+<a href="http://foolink/3">My item 3</a><br />
+</body>
 ```
 
 ### Model binding example
