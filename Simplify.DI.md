@@ -1,3 +1,5 @@
+Decouples users and frameworks (that are based on Simplify.DI) from dependency on IOC containers. Instead of that, they will only depend on Simplify.DI interface.
+
 Provides `DIContainer.Current` ambient context as centralized IOC container.
 Provides unified Interface for creation IOC container providers (wrappers) for IOC container frameworks.
 
