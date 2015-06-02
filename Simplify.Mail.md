@@ -62,7 +62,19 @@ MailSender.Default.SendSeparately("mymail@somedomain.com", new List<string> { "a
 `MailSender` can be instantiated with specified settings section in config file:
 
 ```csharp
-var mailSender = new MailSender("MyMailSenderSettings");
+MailSender(string configurationSectionName = "MailSenderSettings")
+```
+
+Can be instantiated with custom parameters:
+
+```csharp
+MailSender(string smtpServerAddress, int smtpServerPortNumber, string smtpUserName, string smtpUserPassword,
+	bool enableSsl = false, bool antiSpamMessagesPoolOn = true, int antiSpamPoolMessageLifeTime = 125)
+```
+
+Can be instantiated with custom settings implementation:
+```csharp
+MailSender(IMailSenderSettings mailSenderSettings)
 ```
 
 #### Custom configuration
