@@ -317,3 +317,19 @@ public class ServiceInstaller : ServiceInstallerBase
 ```
 
 _Note: you can specify any user, for example: domain user as "YourDomain\UserName"_
+
+## Additional settings
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+	<configSections>
+		<section name="ServiceSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+	</configSections>
+
+	<ServiceSettings>
+		<!-- Execute GC.Collect(); after each "Run" method execution (default value is: false) -->
+		<add key="CleanupOnTaskFinish" value="true" />
+	</ServiceSettings>
+</configuration>
+```
