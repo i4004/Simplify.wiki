@@ -31,6 +31,12 @@ namespace MyApp.Database
 }
 ```
 
+Additional client configuration can be specified, for example, a custom dialect:
+
+```csharp
+configuration.InitializeFromConfigMsSql(configSectionName, c => c.Dialect<MsSql2012Dialect>());
+```
+
 #### App.config or Web.config data-base configuration
 
 ```xml
