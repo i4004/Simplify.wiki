@@ -1,6 +1,6 @@
 Provides system classes extensions.
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Extensions/)
+Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Extensions/) and [source package](https://www.nuget.org/packages/Simplify.Extensions.Sources/)
 
 ### Bytes extensions
 
