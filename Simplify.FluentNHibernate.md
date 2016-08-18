@@ -50,6 +50,12 @@ namespace MyApp.Database
 </configuration>
 ```
 
+A port number can be specified via Port parameter:
+
+```xml
+<add key="Port" value="1234" />
+```
+
 ### Session lambda extensions example
 
 ```csharp
