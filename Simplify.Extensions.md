@@ -23,5 +23,12 @@ public static bool AreSameAs(this double a, double b);
 public static byte[] ToBytesArray(this string str);
 
 // Converts the specified string representation of a date and time to its DateTime? equivalent using the specified format, invariant culture format information. The format of the string representation must match at least one of the specified formats exactly. The method returns a value if the conversion succeeded otherwise null
-public static DateTime? TryToDateTimeExact(this string s, string format);	
+public static DateTime? TryToDateTimeExact(this string s, string format);
+```
+
+### DateTime extensions
+
+```csharp
+// Removes milliseconds from the DateTime
+public static DateTime TrimMilliseconds(this DateTime dt);
 ```
