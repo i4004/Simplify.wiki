@@ -33,9 +33,9 @@ public class MyClass
 ##### Program.cs
 
 ```csharp
-static void Main()
+static void Main(string[] args)
 {
-	ServiceBase.Run(new BasicServiceHandler<MyClass>(true));
+	new BasicServiceHandler<MyClass>(true).Start(args);
 }
 ```
 
@@ -43,10 +43,10 @@ The true parameter indicates what `MyClass` class will be automatically register
 otherwise you should do it manually:
 
 ```csharp
-static void Main()
+static void Main(string[] args)
 {
 	DIContainer.Current.Register<MyClass>();
-	ServiceBase.Run(new BasicServiceHandler<MyClass>());
+	new BasicServiceHandler<MyClass>().Start(args);
 }
 ```
 
@@ -102,9 +102,9 @@ public class MyClass
 ##### Program.cs
 
 ```csharp
-static void Main()
+static void Main(string[] args)
 {
-	ServiceBase.Run(new SingleTaskServiceHandler<MyClass>(true));
+	new SingleTaskServiceHandler<MyClass>(true).Start(args);
 }
 ```
 
@@ -142,24 +142,24 @@ public class MyClass
 ##### Program.cs
 
 ```csharp
-static void Main()
+static void Main(string[] args)
 {
 	DIContainer.Current.Register<IMyClass2, MyClass2>();
 	DIContainer.Current.Register<MyClass>();
 
-	ServiceBase.Run(new SingleTaskServiceHandler<MyClass>());
+	new SingleTaskServiceHandler<MyClass>().Start(args);
 }
 ```
 
 #### Exceptions catching which can be thrown when resolving instances by Simplify.DI in handler:
 
 ```csharp
-static void Main()
+static void Main(string[] args)
 {
 	var handler = new SingleTaskServiceHandler<MyClass>();
 
 	handler.OnException += OnException;
-	ServiceBase.Run(handler);
+	hander.Start(args);
 }
 
 static void OnException(ServiceExceptionArgs args)
@@ -184,7 +184,7 @@ You can use single class with multiple methods, each specified method will be la
 ##### Program.cs
 
 ```csharp
-static void Main()
+static void Main(string[] args)
 {
 	// Handler creation
 	var handler = new MultitaskServiceHandler();
@@ -202,7 +202,7 @@ static void Main()
 	DIContainer.Current.Register<TaskProcessor2>();
 	handler.AddJob<TaskProcessor2>();
 
-	ServiceBase.Run(handler);
+	handler.Start(args);
 }
 ```
 
@@ -264,7 +264,7 @@ public class TaskProcessor2
 
 `ServiceInstallerBase` class is allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
 
-`Description` and `Title` fileds of specified assembly will be used as your service name and description.
+`Description` and `Title` fileds of a specified assembly will be used as your service name and description.
 * `Title` will be used as a service ID
 * `Description` will be used as s service name and description (you will be able to see that information  in `Services.msc` after service will be installed).
 
@@ -275,31 +275,11 @@ public class TaskProcessor2
 [RunInstaller(true)]
 public class ServiceInstaller : ServiceInstallerBase
 {
-	public ServiceInstaller()
-		: base(Assembly.GetExecutingAssembly())
-	{
-	}
 }
 ```
 
 ### Specifying service "RunAs" user
-You can specify via configuration file a user name under which a service will be run.
-
-#### Installer example
-
-```csharp
-[RunInstaller(true)]
-public class ServiceInstaller : ServiceInstallerBase
-{
-	public ServiceInstaller()
-		// Enabling service to run as a specified user name and password from a configuration file
-		: base(Assembly.GetExecutingAssembly(), true)
-	{
-	}
-}
-```
-
-#### configuration example
+You can specify via configuration file user name and user password under which the service will be run.
 
 ```xml
 <?xml version="1.0"?>
@@ -315,6 +295,19 @@ public class ServiceInstaller : ServiceInstallerBase
 		</ServiceInstallerSettings>
 </configuration>
 ```
+
+### Specifying service system account
+
+You can specify the service system account under which the service will be run
+
+```xml
+<ServiceInstallerSettings>
+		<add key="ServiceAccount" value="NetworkService"/>
+</ServiceInstallerSettings>
+```
+Possible values: `LocalService`, `NetworkService`, `LocalSystem`
+
+Note: if RunAsUserName and RunAsUserPassword is set in the config, then the ServiceAccount parameter will be ignored
 
 _Note: you can specify any user, for example: domain user as "YourDomain\UserName"_
 
