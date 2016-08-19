@@ -260,6 +260,22 @@ public class TaskProcessor2
 </configuration>
 ```
 
+## Services installation/uninstallation
+
+If you passes `args` parameter from your `Main` method to hander `Start` method, then you can install/uninstall service by the service command line parameters.
+
+#### Installation example
+
+```
+D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debug\Simplify.WindowsServices.IntegrationTests.exe install
+```
+
+#### Uninstallation example
+
+```
+D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debug\Simplify.WindowsServices.IntegrationTests.exe uninstall
+```
+
 ## Windows-service installer base class
 
 `ServiceInstallerBase` class is allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
