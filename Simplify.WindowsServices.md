@@ -323,9 +323,9 @@ You can specify the service system account under which the service will be run
 ```
 Possible values: `LocalService`, `NetworkService`, `LocalSystem`
 
-Note: if RunAsUserName and RunAsUserPassword is set in the config, then the ServiceAccount parameter will be ignored
+_Note: if RunAsUserName and RunAsUserPassword is set in the config, then the ServiceAccount parameter will be ignored._
 
-_Note: you can specify any user, for example: domain user as "YourDomain\UserName"_
+_Note: you can specify any user, for example: domain user as "YourDomain\UserName"._
 
 ## Additional settings
 
