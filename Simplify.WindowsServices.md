@@ -337,7 +337,7 @@ _Note: you can specify any user, for example: domain user as "YourDomain\UserNam
 	</configSections>
 
 	<ServiceSettings>
-		<!-- Execute GC.Collect(); after each "Run" method execution (default value is: false) -->
+		<!-- Execute GC.Collect(); after each "Run" method execution (default value is: true) -->
 		<add key="CleanupOnTaskFinish" value="true" />
 	</ServiceSettings>
 </configuration>
