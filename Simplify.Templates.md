@@ -181,9 +181,9 @@ var str = tpl.Get();
 
 The `MyTemplate.tpl` file:
 ```html
-{Model.Prop1}
-{Model.Prop2}
-{Model.Prop3}
+{Prop1}
+{Prop2}
+{Prop3}
 ```
 
 The model:
