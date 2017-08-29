@@ -69,11 +69,11 @@ namespace MyService
 ```cs
 using System;
 
-namespace BarcodeInfoService
+namespace MyService
 {
 	public class Service : IService
 	{
-		public Service(ISomeInterface someProperty)
+		public Service(ISomeInterface dependency)
 		{
 		}
 
