@@ -81,7 +81,7 @@ If both timer interval and crontab expression specified in the config file, then
 </configuration>
 ```
 
-For crontab expression examples [see](https://code.google.com/p/ncrontab/wiki/CrontabExamples)
+For crontab expression examples [see](https://crontab.guru/)
 
 Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * * *|0 12 * * Mon`
 
