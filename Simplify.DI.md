@@ -108,12 +108,24 @@ using (var scope = DIContainer.Current.BeginLifetimeScope())
 
 You can use any IOC container to directly register types or perform specific actions, for example, with Simple Injector:
 
+#### With direct container registration
 ```csharp
-var container = new SimpleInjector.Container();
-container.RegisterSingle<SimpleInjectorDIProvider>();
-container.Verify();
-	
 var provider = new SimpleInjectorDIProvider();
-provider.Container = _container;
 DIContainer.Current = provider;
+
+provider.Container.RegisterSingleton<IFoo>();
+...
+
+```
+
+#### Standard registrations with SimpleInjector container verification
+```csharp
+var provider = new SimpleInjectorDIProvider();
+DIContainer.Current = provider;
+
+...
+DIContainer.Current.Register<IBar, Bar>();
+...
+
+provider.Container.Verify();
 ```
