@@ -79,9 +79,9 @@ var myObj = DIContainer.Current.Resolve<IBar>();
 ### Scopes
 
 3 type of scopes available:
+* PerLifetimeScope (default scope) - only one instance will be created for current lifetime scope
 * Singleton - only one instance will be created per container
 * Transient - new instance will be created on every Resolve request
-* PerLifetimeScope (default scope) - only one instance will be created for current lifetime scope
 
 #### Using PerLifetimeScope scope
 
@@ -100,7 +100,7 @@ DIContainer.Current.Register<IFoo>(p => new Foo2(p.Resolve<IBar>(), "Test"), Lif
 // Note, what scope.Container actually it is the same container as DIContainer.Current, for example, if using SimpleInjector, but with DryIoc it will be child container.
 using (var scope = DIContainer.Current.BeginLifetimeScope())
 {
-	var myObject = scope.Container.Resolve<IFoo>();
+	var myObject = scope.Resolver.Resolve<IFoo>();
 }
 ```
 
