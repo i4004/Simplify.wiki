@@ -108,72 +108,6 @@ static void Main(string[] args)
 }
 ```
 
-### DI example
-
-#### Classes
-
-```csharp
-public interface IMyClass2
-{
-    SomeMethod();
-}
-
-public class MyClass2 : IMyClass2
-{
-    public SomeMethod()
-    {
-    }
-}
-
-public class MyClass
-{
-    private IMyClass2 _myclass2;
-
-    public MyClass(IMyClass2 myclass2)
-    {
-        _myclass2 = myclass2;
-    }
-
-    public void Run()
-    {
-        _myclass2.SomeMethod();
-    }
-}
-```
-
-#### Program.cs
-
-```csharp
-static void Main(string[] args)
-{
-    DIContainer.Current.Register<IMyClass2, MyClass2>();
-    DIContainer.Current.Register<MyClass>();
-
-    new SingleTaskServiceHandler<MyClass>().Start(args);
-}
-```
-
-## Global exxceptions catching which can be thrown when resolving instances by Simplify.DI in handler
-
-Simplify.WindowsService cah catch all exceptions thown by a user code
-To receive such catch event you should subscribe to hander OnException event
-
-```csharp
-static void Main(string[] args)
-{
-    var handler = new SingleTaskServiceHandler<MyClass>();
-
-    handler.OnException += OnException;
-    hander.Start(args);
-}
-
-static void OnException(ServiceExceptionArgs args)
-{
-    Console.Write(args.ServiceName);
-    Console.Write(args.Exception.Message);
-}
-```
-
 ## MultitaskServiceHandler
 
 `MultitaskServiceHandler` class is best suitable for multiple task services.
@@ -380,5 +314,71 @@ var handler = new SingleTaskServiceHandler<MyClass>(configuration);
     {
         "CrontabExpression": "* * * * *"
     }
+}
+```
+
+## Global exceptions catching which can be thrown when resolving instances by Simplify.DI in handler
+
+Simplify.WindowsService cah catch all exceptions thown by a user code
+To receive such catch event you should subscribe to hander OnException event
+
+```csharp
+static void Main(string[] args)
+{
+    var handler = new SingleTaskServiceHandler<MyClass>();
+
+    handler.OnException += OnException;
+    hander.Start(args);
+}
+
+static void OnException(ServiceExceptionArgs args)
+{
+    Console.Write(args.ServiceName);
+    Console.Write(args.Exception.Message);
+}
+```
+
+### DI example
+
+#### Classes
+
+```csharp
+public interface IMyClass2
+{
+    SomeMethod();
+}
+
+public class MyClass2 : IMyClass2
+{
+    public SomeMethod()
+    {
+    }
+}
+
+public class MyClass
+{
+    private IMyClass2 _myclass2;
+
+    public MyClass(IMyClass2 myclass2)
+    {
+        _myclass2 = myclass2;
+    }
+
+    public void Run()
+    {
+        _myclass2.SomeMethod();
+    }
+}
+```
+
+#### Program.cs
+
+```csharp
+static void Main(string[] args)
+{
+    DIContainer.Current.Register<IMyClass2, MyClass2>();
+    DIContainer.Current.Register<MyClass>();
+
+    new SingleTaskServiceHandler<MyClass>().Start(args);
 }
 ```
