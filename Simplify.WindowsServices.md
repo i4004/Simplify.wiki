@@ -1,41 +1,43 @@
-Provides `BasicServiceHandler`, `SingleTaskServiceHandler`, `MultitaskServiceHandler ` windows-services base classes, `ServiceInstallerBase` installation base class.
+# Simplify.WindowsServices Documentation
+
+Provides `BasicServiceHandler`, `SingleTaskServiceHandler`, `MultitaskServiceHandler` windows-services base classes, `ServiceInstallerBase` installation base class.
 
 Allows you to simply create and use windows services. Every user class instance will be instantiated using [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your windows services.
 
 Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.WindowsServices/)
 
-## Windows-service base classes
+## Principle of work
 
 To use Simplify.WindowsServices, you should create a class with `Run` method in it and pass this class to handler as a type parameter.
-Run method will be invoked by the handler class, in this method you should start your windows service processing logic.
+Run method will be invoked by the handler class (the types of handles are specified below), in this method you should start your windows service processing logic.
 Your class instance will be created using IOC container `Simplify.DI`, so you can registed any types from which your class depends via `DIContainer.Current` and they will be automatically resolved.
 
 `Run` method can be `Run()` or `Run(string ServiceName)` if you want to get service name in it.
 
-### BasicServiceHandler
+## BasicServiceHandler
 
 BasicServiceHandler class is best suitable for services which is working without timers, for example, TCP server or client.
 
-#### Example
+### Example
 
-##### MyClass.cs
+#### MyClass.cs
 
 ```csharp
 public class MyClass
 {
-	public void Run()
-	{
-		// Some task
-	}
+    public void Run()
+    {
+        // Some task
+    }
 }
 ```
 
-##### Program.cs
+#### Program.cs
 
 ```csharp
 static void Main(string[] args)
 {
-	new BasicServiceHandler<MyClass>(true).Start(args);
+    new BasicServiceHandler<MyClass>(true).Start(args);
 }
 ```
 
@@ -45,39 +47,37 @@ otherwise you should do it manually:
 ```csharp
 static void Main(string[] args)
 {
-	DIContainer.Current.Register<MyClass>();
-	new BasicServiceHandler<MyClass>().Start(args);
+    DIContainer.Current.Register<MyClass>();
+    new BasicServiceHandler<MyClass>().Start(args);
 }
 ```
 
-### SingleTaskServiceHandler
+## SingleTaskServiceHandler
 
-`SingleTaskServiceHandler` class is best suitable for single task operation which is working by timer.
+`SingleTaskServiceHandler` class is best suitable for single task operation which should periodically run by a timer.
 
-`MyClass` instance will be instantiated by the timer every time and `MyClass.Run` method will be invoked.
+You can specify timer intervals in seconds or just set the [Ncrontab](https://code.google.com/p/ncrontab/) expression for timer.
+This options should be set via configuration. If no settings specifed in config, then the timer will be executed once every minute.
+If both timer interval and crontab expression specified in the config, then the crontab expression will be used instead.
 
-You can specify timer intervals in seconds or just set a [Ncrontab](https://code.google.com/p/ncrontab/) expression for timer.
-This options should be set via `App.config` file. If no settings specifed in config file, then the timer will be executed once every minute.
-If both timer interval and crontab expression specified in the config file, then the crontab expression will be used instead.
+### Example
 
-#### Example
-
-##### App.config
+#### App.config
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
-	<configSections>
-		<section name="ServiceSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-	</configSections>
+    <configSections>
+        <section name="ServiceSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    </configSections>
 
-	<ServiceSettings>
-		<!-- Specifying crontab expression -->
-		<add key="CrontabExpression" value="* * * * *" />
+    <ServiceSettings>
+        <!-- Specifying crontab expression -->
+        <add key="CrontabExpression" value="* * * * *" />
 
-		<!-- Or specifying timer interval in seconds -->
-		<add key="ProcessingInterval" value="30" />
-	</ServiceSettings>
+        <!-- Or specifying timer interval in seconds -->
+        <add key="ProcessingInterval" value="30" />
+    </ServiceSettings>
 </configuration>
 ```
 
@@ -87,88 +87,94 @@ Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * 
 
 [SingleTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.SingleTaskExample)
 
-##### MyClass.cs
+### MyClass.cs
 
 ```csharp
 public class MyClass
 {
-	public void Run()
-	{
-		// Some task
-	}
+    public void Run()
+    {
+        // Some task
+    }
 }
 ```
 
-##### Program.cs
+### Program.cs
 
 ```csharp
 static void Main(string[] args)
 {
-	new SingleTaskServiceHandler<MyClass>(true).Start(args);
+    new SingleTaskServiceHandler<MyClass>(true).Start(args);
 }
 ```
 
-#### DI example
+### DI example
+
+#### Classes
 
 ```csharp
 public interface IMyClass2
 {
-	SomeMethod();
+    SomeMethod();
 }
 
 public class MyClass2 : IMyClass2
 {
-	public SomeMethod()
-	{
-	}
+    public SomeMethod()
+    {
+    }
 }
 
 public class MyClass
 {
-	private IMyClass2 _myclass2;
+    private IMyClass2 _myclass2;
 
-	public MyClass(IMyClass2 myclass2)
-	{
-		_myclass2 = myclass2;
-	}
+    public MyClass(IMyClass2 myclass2)
+    {
+        _myclass2 = myclass2;
+    }
 
-	public void Run()
-	{
-		_myclass2.SomeMethod();
-	}
+    public void Run()
+    {
+        _myclass2.SomeMethod();
+    }
 }
 ```
 
-##### Program.cs
+#### Program.cs
 
 ```csharp
 static void Main(string[] args)
 {
-	DIContainer.Current.Register<IMyClass2, MyClass2>();
-	DIContainer.Current.Register<MyClass>();
+    DIContainer.Current.Register<IMyClass2, MyClass2>();
+    DIContainer.Current.Register<MyClass>();
 
-	new SingleTaskServiceHandler<MyClass>().Start(args);
+    new SingleTaskServiceHandler<MyClass>().Start(args);
 }
 ```
 
-#### Exceptions catching which can be thrown when resolving instances by Simplify.DI in handler:
+## Global exxceptions catching which can be thrown when resolving instances by Simplify.DI in handler
+
+Simplify.WindowsService cah catch all exceptions thown by a user code
+To receive such catch event you should subscribe to hander OnException event
 
 ```csharp
 static void Main(string[] args)
 {
-	var handler = new SingleTaskServiceHandler<MyClass>();
+    var handler = new SingleTaskServiceHandler<MyClass>();
 
-	handler.OnException += OnException;
-	hander.Start(args);
+    handler.OnException += OnException;
+    hander.Start(args);
 }
 
 static void OnException(ServiceExceptionArgs args)
 {
-	Console.Write(args.ServiceName);
-	Console.Write(args.Exception.Message);
+    Console.Write(args.ServiceName);
+    Console.Write(args.Exception.Message);
 }
 ```
-### MultitaskServiceHandler
+
+## MultitaskServiceHandler
 
 `MultitaskServiceHandler` class is best suitable for multiple task services.
 
@@ -177,32 +183,32 @@ You can add multiple jobs with different timer intervals/crontab expressions.
 
 You can use single class with multiple methods, each specified method will be lauched by respective task (new class instance will be created), or just use multiple classes.
 
-#### Example
+### Example
 
 [MultitaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.MultitaskExample)
 
-##### Program.cs
+#### Program.cs
 
 ```csharp
 static void Main(string[] args)
 {
-	// Handler creation
-	var handler = new MultitaskServiceHandler();
+    // Handler creation
+    var handler = new MultitaskServiceHandler();
 
-	// Jobs addition
+    // Jobs addition
 
-	// If configuration section is not specified then 'YourClassName + Settings' section name will be used
-	handler.AddJob<TaskProcessor1>(true);
+    // If configuration section is not specified then 'YourClassName + Settings' section name will be used
+    handler.AddJob<TaskProcessor1>(true);
 
-	// Manually specified section name and invoke method name
-	handler.AddJob<TaskProcessor1>("TaskProcessor1SecondTaskSettings", "RunTask2");
+    // Manually specified section name and invoke method name
+    handler.AddJob<TaskProcessor1>("TaskProcessor1SecondTaskSettings", "RunTask2");
 
-	// Registering class manually
+    // Registering class manually
 
-	DIContainer.Current.Register<TaskProcessor2>();
-	handler.AddJob<TaskProcessor2>();
+    DIContainer.Current.Register<TaskProcessor2>();
+    handler.AddJob<TaskProcessor2>();
 
-	handler.Start(args);
+    handler.Start(args);
 }
 ```
 
@@ -211,15 +217,15 @@ static void Main(string[] args)
 ```csharp
 public class TaskProcessor1
 {
-	public void Run()
-	{
-		Debug.WriteLine("TaskProcessor1 Run executed");
-	}
+    public void Run()
+    {
+        Debug.WriteLine("TaskProcessor1 Run executed");
+    }
 
-	public void RunTask2()
-	{
-		Debug.WriteLine("TaskProcessor1 RunTask2 executed");
-	}
+    public void RunTask2()
+    {
+        Debug.WriteLine("TaskProcessor1 RunTask2 executed");
+    }
 }
 ```
 
@@ -228,35 +234,35 @@ public class TaskProcessor1
 ```csharp
 public class TaskProcessor2
 {
-	public void Run()
-	{
-		Debug.WriteLine("TaskProcessor2 Run executed");
-	}
+    public void Run()
+    {
+        Debug.WriteLine("TaskProcessor2 Run executed");
+    }
 }
 ```
 
-##### App.config
+#### App.config
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
-	<configSections>
-		<section name="TaskProcessor1Settings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-		<section name="TaskProcessor1SecondTaskSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-		<section name="TaskProcessor2Settings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-	</configSections>
+    <configSections>
+        <section name="TaskProcessor1Settings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+        <section name="TaskProcessor1SecondTaskSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+        <section name="TaskProcessor2Settings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    </configSections>
 
-	<TaskProcessor1Settings>
-		<add key="CrontabExpression" value="*/2 * * * *" />
-	</TaskProcessor1Settings>
+    <TaskProcessor1Settings>
+        <add key="CrontabExpression" value="*/2 * * * *" />
+    </TaskProcessor1Settings>
 
-	<TaskProcessor1SecondTaskSettings>
-		<add key="ProcessingInterval" value="30" />
-	</TaskProcessor1SecondTaskSettings>
+    <TaskProcessor1SecondTaskSettings>
+        <add key="ProcessingInterval" value="30" />
+    </TaskProcessor1SecondTaskSettings>
 
-	<TaskProcessor2Settings>
-		<add key="ProcessingInterval" value="45" />
-	</TaskProcessor2Settings>
+    <TaskProcessor2Settings>
+        <add key="ProcessingInterval" value="45" />
+    </TaskProcessor2Settings>
 </configuration>
 ```
 
@@ -264,15 +270,15 @@ public class TaskProcessor2
 
 If you passes `args` parameter from your `Main` method to hander `Start` method, then you can install/uninstall service by the service command line parameters.
 
-#### Installation example
+### Installation example
 
-```
+```txt
 D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debug\Simplify.WindowsServices.IntegrationTests.exe install
 ```
 
-#### Uninstallation example
+### Uninstallation example
 
-```
+```txt
 D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debug\Simplify.WindowsServices.IntegrationTests.exe uninstall
 ```
 
@@ -281,9 +287,9 @@ D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debu
 `ServiceInstallerBase` class is allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
 
 `Description` and `Title` fileds of a specified assembly will be used as your service name and description.
+
 * `Title` will be used as a service ID
 * `Description` will be used as s service name and description (you will be able to see that information  in `Services.msc` after service will be installed).
-
 
 ### Default ServiceInstallerBase usage
 
@@ -294,21 +300,22 @@ public class ServiceInstaller : ServiceInstallerBase
 }
 ```
 
-### Specifying service "RunAs" user
+## Specifying service "RunAs" user
+
 You can specify via configuration file user name and user password under which the service will be run.
 
 ```xml
 <?xml version="1.0"?>
 
 <configuration>
-		<configSections>
-				<section name="ServiceInstallerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-		</configSections>
+     <configSections>
+        <section name="ServiceInstallerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    </configSections>
 
-		<ServiceInstallerSettings>
-				<add key="RunAsUserName" value="UserName"/>
-				<add key="RunAsUserPassword" value="UserPassword"/>
-		</ServiceInstallerSettings>
+    <ServiceInstallerSettings>
+        <add key="RunAsUserName" value="UserName"/>
+        <add key="RunAsUserPassword" value="UserPassword"/>
+    </ServiceInstallerSettings>
 </configuration>
 ```
 
@@ -318,9 +325,10 @@ You can specify the service system account under which the service will be run
 
 ```xml
 <ServiceInstallerSettings>
-		<add key="ServiceAccount" value="NetworkService"/>
+        <add key="ServiceAccount" value="NetworkService"/>
 </ServiceInstallerSettings>
 ```
+
 Possible values: `LocalService`, `NetworkService`, `LocalSystem`
 
 _Note: if RunAsUserName and RunAsUserPassword is set in the config, then the ServiceAccount parameter will be ignored._
@@ -332,16 +340,45 @@ _Note: you can specify any user, for example: domain user as "YourDomain\UserNam
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
-	<configSections>
-		<section name="ServiceSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-	</configSections>
+    <configSections>
+        <section name="ServiceSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    </configSections>
 
-	<ServiceSettings>
-		<!-- Execute GC.Collect(); after each "Run" method execution (default value is: true) -->
-		<add key="CleanupOnTaskFinish" value="true" />
+    <ServiceSettings>
+        <!-- Execute GC.Collect(); after each "Run" method execution (default value is: true) -->
+        <add key="CleanupOnTaskFinish" value="true" />
 
-		<!-- The maximum allowed paraller tasks of the same job (the new task will be create in paraller if previous task is not ended execution). (default value is: 1, so the only one task of the same job can exist at a time) -->
-		<add key="MaximumParallerTasksCount" value="2" />		
-	</ServiceSettings>
+        <!-- The maximum allowed paraller tasks of the same job (the new task will be create in paraller if previous task is not ended execution). (default value is: 1, so the only one task of the same job can exist at a time) -->
+        <add key="MaximumParallerTasksCount" value="2" />
+    </ServiceSettings>
 </configuration>
+```
+
+## `Microsoft.Extensions.Configuration` `IConfiguration` settings support in Simplify.WindowsServices
+
+Simplify.WindowsServices support configuration via `IConfiguration` instead of old `ConfigurationManager` `App.config`, just use one of the respective handler methods
+
+### Example
+
+#### Program.cs
+
+```csharp
+...
+var configuration = new ConfigurationBuilder()
+    .AddJsonFile("appsettings.json", false)
+    .Build();
+
+var handler = new SingleTaskServiceHandler<MyClass>(configuration);
+...
+```
+
+#### appsettings.json
+
+```json
+{
+    "ServiceSettings":
+    {
+        "CrontabExpression": "* * * * *"
+    }
+}
 ```
