@@ -1,7 +1,6 @@
-Welcome to the Simplify wiki!
+# Welcome to the Simplify wiki!
 
-
-### Simplify libraries documentation:
+## Simplify libraries documentation
 
 * [Simplify.Cryptography](https://github.com/i4004/Simplify/wiki/Simplify.Cryptography)
 * [Simplify.DI](https://github.com/i4004/Simplify/wiki/Simplify.DI)
@@ -14,3 +13,7 @@ Welcome to the Simplify wiki!
 * [Simplify.Templates](https://github.com/i4004/Simplify/wiki/Simplify.Templates)
 * [Simplify.WindowsServices](https://github.com/i4004/Simplify/wiki/Simplify.WindowsServices)
 * [Simplify.Xml](https://github.com/i4004/Simplify/wiki/Simplify.Xml)
+
+## Info
+
+* [Using Simplify.DI as IOC container in AspNetCore](https://github.com/i4004/Simplify/wiki/Simplify.DI.Microsoft.AspNetCore)
