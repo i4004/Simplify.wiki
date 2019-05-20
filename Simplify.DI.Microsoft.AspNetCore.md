@@ -1,4 +1,4 @@
-# How to use Simplify.ID as IOC container in AspNetCore projects
+# How to use Simplify.DI as IOC container in AspNetCore projects
 
 In your `Startup.cs` add this method
 
