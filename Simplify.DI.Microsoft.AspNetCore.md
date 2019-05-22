@@ -11,7 +11,7 @@ public IServiceProvider ConfigureServices(IServiceCollection services)
 
     DIContainer.Current = provider;
 
-    // Your registrations here (both via service or DIContainer.Current.Register)
+    // Your registrations here (both via services or DIContainer.Current.Register)
 
     return provider.ServiceProvider;
 }
