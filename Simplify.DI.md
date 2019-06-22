@@ -1,3 +1,5 @@
+# Simplify.DI Documentation
+
 Decouples users and frameworks (that are based on Simplify.DI) from dependency on [IOC containers](https://en.wikipedia.org/wiki/Inversion_of_control). Instead of that, they will only depend on Simplify.DI interface.
 
 Provides `DIContainer.Current` ambient context as centralized IOC container.
@@ -19,45 +21,46 @@ Please create an issue, if you want another container provider.
 
 Main IOC container interface is [IDIContainerProvider](https://github.com/i4004/Simplify/blob/master/src/Simplify.DI/IDIContainerProvider.cs)
 
-### Examples
-#### Entities
+## Examples
+
+### Entities
 
 ```csharp
 public interface IFoo
-{		
+{
 }
 
 public class Foo : IFoo
 {
-	public Foo(IBar bar)
-	{			
-	}
+    public Foo(IBar bar)
+    {
+    }
 }
 
 public class Foo2 : IFoo
 {
-	public Foo2(IBar bar, string someParameter)
-	{
-	}
+    public Foo2(IBar bar, string someParameter)
+    {
+    }
 }
 
 public interface IBar
-{		
+{
 }
 
 public class Bar : IBar
-{		
+{
 }
 
 public class Bar2 : IBar
 {
-	public Bar2(string someParameter)
-	{			
-	}
+    public Bar2(string someParameter)
+    {
+    }
 }
 ```
 
-#### Registration
+### Registration
 
 ```csharp
 // Simple registration
@@ -71,22 +74,34 @@ DIContainer.Current.Register<IBar>(p => new Bar2("test"));
 DIContainer.Current.Register<IFoo>(p => new Foo2(p.Resolve<IBar>(), "test"));
 ```
 
-#### Resolve
+### Resolve
 
 ```csharp
 var myObj = DIContainer.Current.Resolve<IBar>();
 ```
 
-### Scopes
+### Verification
+
+Container verification is a process of building registered objects graph and checking what all required types are present in a container and there is no registrations lifetime mismatches
+
+```csharp
+DIContainer.Current.Verify();
+```
+
+In case of any container mismatches an exception will be thrown, exact type of the exception and messages will depend on current container provider
+
+## Scopes
 
 3 type of scopes available:
+
 * PerLifetimeScope (default scope) - only one instance will be created for current lifetime scope
 * Singleton - only one instance will be created per container
 * Transient - new instance will be created on every Resolve request
 
-#### Using PerLifetimeScope scope
+### Using PerLifetimeScope scope
 
-##### Lifetime scope registration
+#### Lifetime scope registration
+
 ```csharp
 // Simple registration
 DIContainer.Current.Register<IBar, Bar>(LifetimeType.PerLifetimeScope);
@@ -95,21 +110,22 @@ DIContainer.Current.Register<IBar, Bar>(LifetimeType.PerLifetimeScope);
 DIContainer.Current.Register<IFoo>(p => new Foo2(p.Resolve<IBar>(), "Test"), LifetimeType.PerLifetimeScope);
 ```
 
-##### Lifetime scope usage
+#### Lifetime scope usage
 
 ```csharp
 // Note, what scope.Container actually it is the same container as DIContainer.Current, for example, if using SimpleInjector, but with DryIoc it will be child container.
 using (var scope = DIContainer.Current.BeginLifetimeScope())
 {
-	var myObject = scope.Resolver.Resolve<IFoo>();
+    var myObject = scope.Resolver.Resolve<IFoo>();
 }
 ```
 
-### Registration specific to IOC container
+## Registration specific to IOC container
 
 You can use any IOC container to directly register types or perform specific actions, for example, with Simple Injector:
 
-#### With direct container registration
+### With direct container registration
+
 ```csharp
 var provider = new SimpleInjectorDIProvider();
 DIContainer.Current = provider;
@@ -119,7 +135,8 @@ provider.Container.RegisterSingleton<IFoo>();
 
 ```
 
-#### Standard registrations with SimpleInjector container verification
+### Standard registrations with SimpleInjector container verification example
+
 ```csharp
 var provider = new SimpleInjectorDIProvider();
 DIContainer.Current = provider;
