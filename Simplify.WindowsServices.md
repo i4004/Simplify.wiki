@@ -14,6 +14,22 @@ Your class instance will be created using IOC container `Simplify.DI`, so you ca
 
 `Run` method can be `Run()` or `Run(string ServiceName)` if you want to get service name in it.
 
+## Quick start
+
+There a templates package available at nuget.org for Simplify.WindowsServices.
+
+Install the Simplify.WindowsServices templates packages:
+
+```console
+dotnet new -i Simplify.WindowsServices.Templates
+```
+
+Create an initial Simplify.WindowsServices based project:
+
+```console
+dotnet new simplify.windowsservice -n HelloWorld
+```
+
 ## BasicServiceHandler
 
 BasicServiceHandler class is best suitable for services which is working without timers, for example, TCP server or client.
