@@ -18,7 +18,7 @@ Your class instance will be created using IOC container `Simplify.DI`, so you ca
 
 There a templates package available at nuget.org for Simplify.WindowsServices.
 
-Install the Simplify.WindowsServices templates packages:
+Install the Simplify.WindowsServices templates package:
 
 ```console
 dotnet new -i Simplify.WindowsServices.Templates
