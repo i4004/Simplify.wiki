@@ -16,4 +16,4 @@
 
 ## Info
 
-* [Using Simplify.DI as IOC container in AspNetCore](https://github.com/i4004/Simplify/wiki/Simplify.DI.Microsoft.AspNetCore)
+* [How to replace Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection internal container with container from AspNetCore application](https://github.com/i4004/Simplify/wiki/Simplify.DI.Microsoft.AspNetCore) (This allows us to perform registrations via Simplify.DI keeping original container in AspNetCore application)
