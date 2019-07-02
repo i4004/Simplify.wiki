@@ -1,20 +1,23 @@
 # Simplify.FluentNHibernate Documentation
 
 Provides:
-* `FluentConfiguration` class extensions which allows you to easy configure your data-base connection
-* NHibernate `ISession` extensions which allows you to write queries with lambda expressions
+
+* `FluentConfiguration` class extensions which allows you to easily configure your data-base connection.
+* NHibernate `ISession` extensions which allows you to write queries with lambda expressions.
 * `SchemaExporter`
 
 Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.FluentNHibernate/)
 
-## Quck Start Example
+## Quick Start Example
 
-### Session factory configuration and creation
+### Configuration through `Microsoft.Extensions.Configuration`
+
+#### Session factory setup
 
 ```csharp
 namespace MyApp.Database
 {
-        public class MyDbFactoryManager
+        public class MyDbSessionFactoryBuilder
         {
                 private readonly ISessionFactory _instance;
 
@@ -23,7 +26,48 @@ namespace MyApp.Database
                         get { return _instance; }
                 }
 
-                public MyDbFactoryManager(string configSectionName = "MyDatabaseConnectionSettings")
+                public MyDbSessionFactoryBuilder(IConfiguration cfg, string configSectionName = "MyDatabaseConnectionSettings")
+                {
+                        var configuration = Fluently.Configure();
+                        configuration.InitializeFromConfigMsSql(cfg, configSectionName);
+                        configuration.AddMappingsFromAssemblyOf<UserMap>();
+                        _instance = configuration.BuildSessionFactory();
+                }
+        }
+}
+```
+
+#### `IConfiguration` settings example based on `appsettings.json`
+
+```json
+{
+    "MyDatabaseConnectionSettings":
+    {
+        "ServerName": "Server name",
+        "DataBaseName": "data-base name",
+        "UserName": "user name",
+        "UserPassword": "password",
+    }
+}
+```
+
+### Configuration through *.config files
+
+#### Session factory setup
+
+```csharp
+namespace MyApp.Database
+{
+        public class MyDbSessionFactoryBuilder
+        {
+                private readonly ISessionFactory _instance;
+
+                public ISessionFactory Instance
+                {
+                        get { return _instance; }
+                }
+
+                public MyDbSessionFactoryBuilder(string configSectionName = "MyDatabaseConnectionSettings")
                 {
                         var configuration = Fluently.Configure();
                         configuration.InitializeFromConfigMsSql(configSectionName);
@@ -34,10 +78,10 @@ namespace MyApp.Database
 }
 ```
 
-## App.config or Web.config data-base configuration
+#### Configuration file
 
 ```xml
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <configuration>
         <configSections>
                 <section name="MyDatabaseConnectionSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
@@ -53,58 +97,37 @@ namespace MyApp.Database
 </configuration>
 ```
 
-A port number can be specified via Port parameter:
+## FluentNHibernate setup variants
 
-```xml
-<add key="Port" value="1234" />
-```
+| Database type | Method | Comment |
+| :----- | :----- |:----- |
+| Microsoft SQL Server | InitializeFromConfigMsSql | Connection using `System.Data` managed driver |
+| MySQL | InitializeFromConfigMySql | Connection using `MySql.Data` managed driver |
+| PostgreSQL | InitializeFromConfigPostgreSql | Connection using `Npgsql` managed driver |
+| Oracle | InitializeFromConfigOracleOdpNet | Connection using `Oracle.ManagedDataAccess` managed driver (_recommended for Oracle_) |
+| Oracle | InitializeFromConfigOracleOdpNetNative | Connection using `odp.net.x86` or `odp.net.x64` unmanaged drivers |
+| Oracle | InitializeFromConfigOracleClient | Connection using `Oracle.DataAccess.x86` or `Oracle.DataAccess.x64` unmanaged drivers |
+| SQLite | InitializeFromConfigSqLite | Connection using `System.Data.SQLite` managed driver |
+| SQLite | InitializeFromConfigSqLiteInMemory | Connection using `System.Data.SQLite` managed driver using in-memory database |
 
-### Configuration with the `Microsoft.Extensions.Configuration` `IConfiguration` implementation with ability to specify settings section name
+## Additional configuration options
 
-```csharp
-namespace MyApp.Database
-{
-        public class MyDbFactoryManager
-        {
-                private readonly ISessionFactory _instance;
+| Option Name | Type | Description |
+| :----- | :----- | :-----  |
+| Port | int | Database port number |
+| ShowSql | bool | Executed SQL queries can be displayed in console/(VS output window) by setting `ShowSql` option, default values is `false`|
 
-                public ISessionFactory Instance
-                {
-                        get { return _instance; }
-                }
+## Custom NHibernate configuration
 
-                public MyDbFactoryManager(IConfiguration cfg, string configSectionName = "MyDatabaseConnectionSettings")
-                {
-                        var configuration = Fluently.Configure();
-                        configuration.InitializeFromConfigMsSql(cfg, configSectionName);
-                        configuration.AddMappingsFromAssemblyOf<UserMap>();
-                        _instance = configuration.BuildSessionFactory();
-                }
-        }
-}
-```
-
-IConfiguration settings based on appsettings.json example:
-
-```json
-{
-    "MyDatabaseConnectionSettings":
-    {
-        "ServerName": "Server name",
-        "DataBaseName": "data-base name",
-        "UserName": "user name",
-        "UserPassword": "password",
-    }
-}
-```
-
-## Additional NHibernate configuration can be specified, for example, a custom dialect
+ Can be specified via lambda extension, for example, a custom dialect
 
 ```csharp
 configuration.InitializeFromConfigMsSql(configSectionName, c => c.Dialect<MsSql2012Dialect>());
 ```
 
-## Session lambda extensions example
+## Session lambda extensions for data retrieval
+
+### Example
 
 ```csharp
 var user = session.GetObject(x => x.Name == "FooName");
@@ -112,18 +135,3 @@ var users = session.GetList(x => x.Name.StartWith("A"));
 ```
 
 ## More examples [here](https://github.com/i4004/Simplify/tree/master/src/Examples)
-
-## Tracing SQL queries
-
-Executed SQL queries can be displayed in console/(VS output window) by setting `ShowSql` option in settings:
-
-```xml
-﻿<?xml version="1.0" encoding="utf-8"?>
-        <MyDatabaseConnectionSettings>
-                ...
-                <!-- Default value is: false -->
-                <add key="ShowSql" value="true" />
-                ...
-        </MyDatabaseConnectionSettings>
-</configuration>
-```
