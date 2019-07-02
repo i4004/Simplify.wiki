@@ -10,9 +10,13 @@ Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.W
 
 To use Simplify.WindowsServices, you should create a class with `Run` method in it and pass this class to handler as a type parameter.
 Run method will be invoked by the handler class (the types of handles are specified below), in this method you should start your windows service processing logic.
-Your class instance will be created using IOC container `Simplify.DI`, so you can registed any types from which your class depends via `DIContainer.Current` and they will be automatically resolved.
+Your class instance will be created using IOC container `Simplify.DI`, so you can register any types from which your class depends via `DIContainer.Current` and they will be automatically resolved.
 
-`Run` method can be `Run()` or `Run(string ServiceName)` if you want to get service name in it.
+`Run` method can be one of the following:
+
+* Parameterless `Run()` method.
+* `Run(string serviceName)` if you want to access a service name.
+* `Run(IJobArgs args)` if you want to access a service name or startup parameters.
 
 ## Quick start
 
@@ -101,7 +105,7 @@ For crontab expression examples [see](https://crontab.guru/)
 
 Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * * *|0 12 * * Mon`
 
-[SingleTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.SingleTaskExample)
+[SingleTaskServiceHandler working example](https://github.com/i4004/Simplify.WindowsServices.Templates/tree/master/templates/MyProject.WindowsService)
 
 ### MyClass.cs
 
@@ -135,7 +139,7 @@ You can use single class with multiple methods, each specified method will be la
 
 ### Example
 
-[MultitaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.MultitaskExample)
+[MultitaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Simplify.WindowsServices.IntegrationTester)
 
 #### Program.cs
 
