@@ -101,7 +101,7 @@ For crontab expression examples [see](https://crontab.guru/)
 
 Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * * *|0 12 * * Mon`
 
-[SingleTaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.SingleTaskExample)
+[SingleTaskServiceHandler working example](https://github.com/i4004/Simplify.WindowsServices.Templates/tree/master/templates/MyProject.WindowsService)
 
 ### MyClass.cs
 
@@ -135,7 +135,7 @@ You can use single class with multiple methods, each specified method will be la
 
 ### Example
 
-[MultitaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Examples/Simplify.WindowsServices.MultitaskExample)
+[MultitaskServiceHandler working example](https://github.com/i4004/Simplify/tree/master/src/Simplify.WindowsServices.IntegrationTester)
 
 #### Program.cs
 
