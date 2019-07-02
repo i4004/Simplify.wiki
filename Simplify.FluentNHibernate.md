@@ -30,7 +30,7 @@ namespace MyApp.Database
                 {
                         var configuration = Fluently.Configure();
                         configuration.InitializeFromConfigMsSql(cfg, configSectionName);
-                        configuration.AddMappingsFromAssemblyOf<UserMap>();
+                        configuration.AddMappingsFromAssemblyOf<MyDbSessionFactoryBuilder>();
                         _instance = configuration.BuildSessionFactory();
                 }
         }
@@ -71,7 +71,7 @@ namespace MyApp.Database
                 {
                         var configuration = Fluently.Configure();
                         configuration.InitializeFromConfigMsSql(configSectionName);
-                        configuration.AddMappingsFromAssemblyOf<UserMap>();
+                        configuration.AddMappingsFromAssemblyOf<MyDbSessionFactoryBuilder>();
                         _instance = configuration.BuildSessionFactory();
                 }
         }
@@ -97,7 +97,7 @@ namespace MyApp.Database
 </configuration>
 ```
 
-## FluentNHibernate setup variants
+## FluentNHibernate quick setup variants
 
 | Database type | Method | Comment |
 | :----- | :----- |:----- |
