@@ -8,8 +8,8 @@ Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.W
 
 ## Principle of work
 
-To use Simplify.WindowsServices, you should create a class with `Run` method in it and pass this class to handler as a type parameter.
-Run method will be invoked by the handler class (the types of handles are specified below), in this method you should start your windows service processing logic.
+To use Simplify.WindowsServices, you should create a class with `Run` method in it and pass this class to a handler as a type parameter.
+Run method will be invoked by the handler class (the types of handlers are specified below), in this method you should start your windows service processing logic.
 Your class instance will be created using IOC container `Simplify.DI`, so you can register any types from which your class depends via `DIContainer.Current` and they will be automatically resolved.
 
 `Run` method can be one of the following:
@@ -36,7 +36,7 @@ dotnet new simplify.windowsservice -n HelloWorld
 
 ## BasicServiceHandler
 
-BasicServiceHandler class is best suitable for services which is working without timers, for example, TCP server or client.
+BasicServiceHandler class is best suited for services that run without timers, for example, a TCP server or client.
 
 ### Example
 
@@ -74,10 +74,10 @@ static void Main(string[] args)
 
 ## SingleTaskServiceHandler
 
-`SingleTaskServiceHandler` class is best suitable for single task operation which should periodically run by a timer.
+`SingleTaskServiceHandler` class is best suited to perform one task, which must be periodically started by a timer.
 
 You can specify timer intervals in seconds or just set the [Ncrontab](https://code.google.com/p/ncrontab/) expression for timer.
-This options should be set via configuration. If no settings specifed in config, then the timer will be executed once every minute.
+This options should be set via configuration. If no settings specified in a config, then the timer will be executed once every minute.
 If both timer interval and crontab expression specified in the config, then the crontab expression will be used instead.
 
 ### Example
@@ -130,12 +130,12 @@ static void Main(string[] args)
 
 ## MultitaskServiceHandler
 
-`MultitaskServiceHandler` class is best suitable for multiple task services.
+`MultitaskServiceHandler` class is best suited for multiple tasks services.
 
-It is the same as `SingleTaskServiceHandler` but allows you to specify multiple working classes/methods.
+This is the same as `SingleTaskServiceHandler` but allows you to specify multiple working classes/methods.
 You can add multiple jobs with different timer intervals/crontab expressions.
 
-You can use single class with multiple methods, each specified method will be lauched by respective task (new class instance will be created), or just use multiple classes.
+You can use single class with several methods, each specified method will be launched by the corresponding task (a new instance of the class will be created), or simply use several classes.
 
 ### Example
 
@@ -222,28 +222,28 @@ public class TaskProcessor2
 
 ## Services installation/uninstallation
 
-If you passes `args` parameter from your `Main` method to hander `Start` method, then you can install/uninstall service by the service command line parameters.
+If you pass the `args` parameter from your `Main` method to the `Start` handler method, then you can install/uninstall the service using the service command line parameters.
 
 ### Installation example
 
 ```txt
-D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debug\Simplify.WindowsServices.IntegrationTests.exe install
+MyService.exe install
 ```
 
 ### Uninstallation example
 
 ```txt
-D:\Projects\Libs\Simplify\src\Simplify.WindowsServices.IntegrationTests\bin\Debug\Simplify.WindowsServices.IntegrationTests.exe uninstall
+MyService.exe uninstall
 ```
 
 ## Windows-service installer base class
 
-`ServiceInstallerBase` class is allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
+`ServiceInstallerBase` class allows you to install a windows service with information from your assembly information fields, like `Title`, `Description`.
 
-`Description` and `Title` fileds of a specified assembly will be used as your service name and description.
+`Description` and `Title` fields of a specified assembly will be used as your service name and description.
 
 * `Title` will be used as a service ID
-* `Description` will be used as s service name and description (you will be able to see that information  in `Services.msc` after service will be installed).
+* `Description` will be used as a service name and description (you will be able to see that information  in `Services.msc` after service will be installed).
 
 ### Default ServiceInstallerBase usage
 
@@ -256,7 +256,7 @@ public class ServiceInstaller : ServiceInstallerBase
 
 ## Specifying service "RunAs" user
 
-You can specify via configuration file user name and user password under which the service will be run.
+Through the configuration file, you can specify the username and password under which the service will be launched.
 
 ```xml
 <?xml version="1.0"?>
@@ -275,7 +275,7 @@ You can specify via configuration file user name and user password under which t
 
 ### Specifying service system account
 
-You can specify the service system account under which the service will be run
+You can specify the service system account under which the service will be launched.
 
 ```xml
 <ServiceInstallerSettings>
@@ -308,7 +308,7 @@ _Note: you can specify any user, for example: domain user as "YourDomain\UserNam
 </configuration>
 ```
 
-## `Microsoft.Extensions.Configuration` `IConfiguration` settings support in Simplify.WindowsServices
+## `Microsoft.Extensions.Configuration` support in Simplify.WindowsServices
 
 Simplify.WindowsServices support configuration via `IConfiguration` instead of old `ConfigurationManager` `App.config`, just use one of the respective handler methods
 
@@ -339,8 +339,8 @@ var handler = new SingleTaskServiceHandler<MyClass>(configuration);
 
 ## Global exceptions catching which can be thrown when resolving instances by Simplify.DI in handler
 
-Simplify.WindowsService cah catch all exceptions thown by a user code
-To receive such catch event you should subscribe to hander OnException event
+Simplify.WindowsService can catch all exceptions thrown by a user code
+To receive such catch event you should subscribe to handler OnException event.
 
 ```csharp
 static void Main(string[] args)
