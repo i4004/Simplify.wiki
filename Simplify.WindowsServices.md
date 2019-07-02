@@ -8,9 +8,7 @@ Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.W
 
 ## Principle of work
 
-To use Simplify.WindowsServices, you should create a class with `Run` method in it and pass this class to a handler as a type parameter.
-Run method will be invoked by the handler class (the types of handlers are specified below), in this method you should start your windows service processing logic.
-Your class instance will be created using IOC container `Simplify.DI`, so you can register any types from which your class depends via `DIContainer.Current` and they will be automatically resolved.
+To use Simplify.WindowsServices, you must create a class with the `Run` method in it and pass this class to the handler as a type parameter. The `Run` method will be invoked by the handler class (the handler types are listed below), this method will be your execution process root. An instance of your class will be created using the IOC `Simplify.DI` container, so you can register any types that your class depends on through `DIContainer.Current`, and they will be automatically resolved.
 
 `Run` method can be one of the following:
 
