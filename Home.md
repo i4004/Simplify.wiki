@@ -9,6 +9,7 @@
 * [Simplify.Log](https://github.com/i4004/Simplify/wiki/Simplify.Log)
 * [Simplify.Mail](https://github.com/i4004/Simplify/wiki/Simplify.Mail)
 * [Simplify.Resources](https://github.com/i4004/Simplify/wiki/Simplify.Resources)
+* [Simplify.Scheduler](https://github.com/i4004/Simplify/wiki/Simplify.Scheduler)
 * [Simplify.System](https://github.com/i4004/Simplify/wiki/Simplify.System)
 * [Simplify.Templates](https://github.com/i4004/Simplify/wiki/Simplify.Templates)
 * [Simplify.WindowsServices](https://github.com/i4004/Simplify/wiki/Simplify.WindowsServices)
